@@ -17,6 +17,7 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="product-upgrade.css">
   <title>Easy POS LAN | Punto de venta offline-first</title>
   <script type="application/ld+json">
     {
@@ -26,27 +27,29 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Android, iOS",
       "description": "Punto de venta offline-first con sincronización por red local y nube opcional.",
-      "brand": {"@type": "Brand", "name": "IRIsoft"}
+      "brand": {"@type": "Brand", "name": "Easy POS LAN"},
+      "publisher": {"@type": "Organization", "name": "IRIsoft"}
     }
   </script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Easy POS LAN, inicio">
-      <span class="brand-mark" aria-hidden="true">E</span>
+      <img class="brand-mark" src="./assets/easy-pos-lan-icon.png" alt="" width="32" height="32" aria-hidden="true">
       <span>easy<span>pos</span> <small>LAN</small></span>
     </a>
     <nav class="main-nav" aria-label="Navegación principal">
       <a href="/" aria-label="Volver a IRIsoft">IRIsoft</a>
       <a href="#funciones">Funciones</a>
       <a href="#capturas">Capturas</a>
+      <a href="#flujo-venta">En acción</a>
       <a href="#arquitectura">Cómo funciona</a>
       <a href="#negocios">Para tu negocio</a>
-      <a href="/pos-estudio/">POS Estudio</a>
+      <a href="#planes">Membresías</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="false">
         <span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Modo claro</span>
       </button>
-      <a class="nav-cta" href="#demo">Preparar piloto <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#download">Conseguir la app <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -66,25 +69,49 @@
         </div>
       </div>
 
-      <div class="product-stage" aria-label="Vista previa del panel de Easy POS LAN">
+      <div class="product-stage product-stage--real" aria-label="Captura real del panel maestro de Easy POS LAN">
         <div class="glow glow-one" aria-hidden="true"></div>
         <div class="glow glow-two" aria-hidden="true"></div>
-        <div class="dashboard-card">
-          <div class="dash-topbar"><span class="dash-logo"><i></i> easypos</span><span class="live-state"><b></b> LAN activa</span></div>
-          <div class="dash-content">
-            <div class="dash-heading"><div><small>Resumen del turno</small><strong>Hoy, 31 julio</strong></div><span class="avatar">IR</span></div>
-            <div class="metric-row">
-              <div class="metric metric-blue"><span>Ventas del día</span><strong>$18,450</strong><small>+18.4% vs. ayer</small></div>
-              <div class="metric metric-lilac"><span>Comandas abiertas</span><strong>12</strong><small>4 mesas activas</small></div>
-            </div>
-            <div class="dash-section-title"><span>Actividad reciente</span><small>Ver todo →</small></div>
-            <div class="order-row"><span class="order-icon taco">⌁</span><div><strong>Mesa 04 · Consumo</strong><small>Hace 2 min · Mesero Ana</small></div><b>$640.00</b></div>
-            <div class="order-row"><span class="order-icon drink">✦</span><div><strong>Ticket #0087 · Mostrador</strong><small>Hace 8 min · Impreso</small></div><b>$285.00</b></div>
-            <div class="sync-bar"><span class="sync-icon">↻</span><span>Última sincronización</span><strong>Ahora</strong></div>
-          </div>
-        </div>
+        <figure class="hero-product-shot">
+          <div class="shot-toolbar"><span><i></i> EASY POS LAN</span><strong>CAPTURA REAL</strong></div>
+          <img src="./assets/screenshots/master-lan.png" alt="Panel maestro real de Easy POS LAN con operación LAN activa" fetchpriority="high">
+          <figcaption><span>Panel maestro</span><small>Caja · catálogo · dispositivos conectados</small></figcaption>
+        </figure>
         <div class="floating-note note-sync"><span>✓</span><div><strong>Todo guardado</strong><small>Sin internet también</small></div></div>
         <div class="floating-note note-ticket"><span>▤</span><div><strong>Ticket listo</strong><small>Bluetooth conectado</small></div></div>
+      </div>
+    </section>
+
+    <section class="motion-demo-section section-wrap" id="flujo-venta" aria-labelledby="demos-title">
+      <div class="section-heading">
+        <p class="eyebrow">Funciones en movimiento</p>
+        <h2 id="demos-title">Mira cómo trabaja tu equipo.</h2>
+        <p>Una demostración breve con pantallas reales de Easy POS LAN: desde el panel maestro hasta el catálogo móvil y la impresión Bluetooth.</p>
+      </div>
+      <div class="motion-demo-grid">
+        <div class="demo-reel" aria-label="Demo animado de Easy POS LAN">
+          <div class="demo-reel-header"><span><i></i> easypos / producto real</span><strong>DEMO · LAN</strong></div>
+          <div class="demo-reel-frame">
+            <figure class="demo-frame demo-frame--master"><img src="./assets/screenshots/master-lan.png" alt="Panel maestro de Easy POS LAN" loading="lazy"><figcaption><b>01</b><span>Panel maestro y operación LAN</span></figcaption></figure>
+            <figure class="demo-frame demo-frame--config"><img src="./assets/screenshots/catalogo-movil.png" alt="Catálogo móvil de Easy POS LAN" loading="lazy"><figcaption><b>02</b><span>Catálogo y comanda desde el móvil</span></figcaption></figure>
+            <figure class="demo-frame demo-frame--catalog"><img src="./assets/screenshots/producto-movil.png" alt="Detalle de producto en Easy POS LAN desde un dispositivo móvil" loading="lazy"><figcaption><b>03</b><span>Producto listo para vender</span></figcaption></figure>
+            <span class="demo-scan-line" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="demo-feature-list">
+          <article><span>01</span><div><h3>Opera en tu red local</h3><p>El maestro concentra la operación y los dispositivos del equipo se mantienen sincronizados aunque el internet falle.</p></div></article>
+          <article><span>02</span><div><h3>Levanta la venta desde el móvil</h3><p>El equipo consulta productos y envía la comanda sin caminar de más ni depender de una conexión externa.</p></div></article>
+          <article><span>03</span><div><h3>Vende desde cualquier punto</h3><p>Consulta productos, precios y existencias desde el móvil para atender mesas, mostrador o piso de venta.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sale-story section-wrap" id="venta-real" aria-labelledby="venta-real-title">
+      <div class="section-heading"><p class="eyebrow">Storyboard de venta real</p><h2 id="venta-real-title">Del pedido al ticket, sin perder el ritmo.</h2><p>Una simulación visual del flujo que podemos convertir en video para redes: el equipo toma el pedido, la tablet concentra la venta y la impresora térmica entrega el ticket.</p></div>
+      <div class="sale-storyboard">
+        <article class="story-device story-device--tablet"><div class="story-kicker"><span>01</span><strong>MAESTRO · TABLET</strong></div><div class="story-tablet"><div class="story-tablet-bar"><span>easypos</span><b>VENTA ACTIVA</b></div><img src="./assets/screenshots/master-lan.png" alt="Panel maestro real de Easy POS LAN como pantalla principal de la venta" loading="lazy"><div class="story-sale-overlay"><small>ORDEN #0142</small><strong>Ticket listo</strong><span>Bluetooth conectado</span></div></div><h3>La tablet concentra.</h3><p>Caja, productos y salida de ticket desde una pantalla amplia.</p></article>
+        <article class="story-device story-device--phone"><div class="story-kicker"><span>02</span><strong>ESCLAVO · SMARTPHONE</strong></div><div class="story-phone"><div class="story-phone-notch"></div><img src="./assets/screenshots/catalogo-movil.png" alt="Catálogo móvil real de Easy POS LAN para levantar una comanda" loading="lazy"><div class="story-tap" aria-hidden="true"></div></div><h3>El equipo se mueve.</h3><p>El mesero o vendedor toma la orden desde su celular.</p></article>
+        <article class="story-ticket"><div class="story-kicker"><span>03</span><strong>SALIDA · TICKET TÉRMICO</strong></div><div class="thermal-ticket"><div class="ticket-brand">EASY POS LAN</div><small>ORDEN #0142 · MESA 06</small><hr><div><span>2 × Hamburguesa</span><b>$240</b></div><div><span>1 × Limonada</span><b>$45</b></div><hr><div class="ticket-total"><span>TOTAL</span><b>$285</b></div><div class="ticket-status">✓ VENTA GUARDADA EN LAN</div></div><h3>El ticket sale.</h3><p>Impresión térmica Bluetooth lista para entregar y continuar.</p></article>
       </div>
     </section>
 
@@ -92,7 +119,7 @@
       <div class="gallery-heading">
         <p class="eyebrow">Producto real · no renders</p>
         <h2 id="capturas-title">La operación, tal como la vive tu equipo.</h2>
-        <p>Capturas tomadas de Easy POS LAN en funcionamiento: caja, configuración, catálogo y captura de productos desde los dispositivos conectados.</p>
+        <p>Capturas tomadas de Easy POS LAN en funcionamiento: caja, salida de ticket, catálogo y captura de productos desde los dispositivos conectados.</p>
       </div>
       <div class="gallery-grid" role="list" aria-label="Capturas reales de Easy POS LAN">
         <figure class="gallery-card gallery-card--wide" role="listitem">
@@ -100,8 +127,8 @@
           <figcaption><strong>Panel maestro</strong><span>Caja, operación y dispositivos conectados.</span></figcaption>
         </figure>
         <figure class="gallery-card gallery-card--wide" role="listitem">
-          <img src="./assets/screenshots/master-configuracion.png" alt="Configuración de Easy POS LAN con impresora Bluetooth y modos de trabajo" loading="lazy">
-          <figcaption><strong>Configuración lista para campo</strong><span>Impresión, modos de negocio y control operativo.</span></figcaption>
+          <img src="./assets/screenshots/master-configuracion.png" alt="Pantalla real de Easy POS LAN para salida de impresión Bluetooth" loading="lazy">
+          <figcaption><strong>Salida de ticket</strong><span>Impresión térmica Bluetooth para entregar cada venta.</span></figcaption>
         </figure>
         <figure class="gallery-card gallery-card--phone" role="listitem">
           <img src="./assets/screenshots/catalogo-movil.png" alt="Catálogo de productos de Easy POS LAN en un dispositivo móvil" loading="lazy">
@@ -124,9 +151,9 @@
     <section class="content-section section-wrap" id="funciones">
       <div class="section-heading"><p class="eyebrow">Todo lo que tu operación necesita</p><h2>Menos fricción. Más control.</h2><p>Una base sólida para restaurantes, cafeterías, retail y negocios que no quieren elegir entre rapidez y orden.</p></div>
       <div class="feature-grid">
-        <article class="feature-card feature-card-dark"><span class="feature-number">01</span><span class="feature-icon">▦</span><h3>Catálogo que sí conoce tu negocio</h3><p>Productos con tamaños, precios, ingredientes, horarios, promociones y existencias. Configúralos una vez y úsalos en todos tus dispositivos.</p><a href="#demo">Configurar catálogo <span>→</span></a></article>
+        <article class="feature-card feature-card-dark"><span class="feature-number">01</span><span class="feature-icon">▦</span><h3>Catálogo que sí conoce tu negocio</h3><p>Productos con tamaños, precios, ingredientes, horarios, promociones y existencias. Déjalo listo una vez y úsalo en todos tus dispositivos.</p><a href="#capturas">Ver catálogo <span>→</span></a></article>
         <article class="feature-card"><span class="feature-number">02</span><span class="feature-icon blue">⌂</span><h3>Mesas y comandas sin vueltas</h3><p>El mesero levanta pedidos desde su dispositivo, los envía al maestro y mantiene la cuenta viva aunque la conexión externa falle.</p><a href="#arquitectura">Ver flujo LAN <span>→</span></a></article>
-        <article class="feature-card"><span class="feature-number">03</span><span class="feature-icon orange">▤</span><h3>Tickets a tu manera</h3><p>Diseña la plantilla, agrega logo, mesa, folio, fecha y totales. Imprime por Bluetooth o entrega una versión digital en PDF.</p><a href="#demo">Diseñar ticket <span>→</span></a></article>
+        <article class="feature-card"><span class="feature-number">03</span><span class="feature-icon orange">▤</span><h3>Tickets desde tu maestro</h3><p>La tablet concentra la venta y manda el ticket a una impresora térmica Bluetooth, con folio, mesa, fecha y totales listos.</p><a href="#dispositivos">Ver roles por dispositivo <span>→</span></a></article>
         <article class="feature-card"><span class="feature-number">04</span><span class="feature-icon green">⌁</span><h3>Reportes para decidir mejor</h3><p>Ventas por día, mesero, producto y forma de pago. Registra efectivo, transferencias y cobros mixtos sin perder el rastro.</p><a href="#negocios">Conocer reportes <span>→</span></a></article>
         <article class="feature-card"><span class="feature-number">05</span><span class="feature-icon violet">⌑</span><h3>Menú QR que cambia contigo</h3><p>Publica el menú del día con productos y horarios disponibles. Ideal para mesas, sucursales y clientes que prefieren escanear.</p><a href="#demo">Ver menú QR <span>→</span></a></article>
         <article class="feature-card"><span class="feature-number">06</span><span class="feature-icon pink">✦</span><h3>Un ecosistema, varios negocios</h3><p>Empieza en LAN y añade nube, sucursales, membresías y almacenes compartidos cuando el negocio lo pida.</p><a href="#negocios">Explorar crecimiento <span>→</span></a></article>
@@ -135,26 +162,47 @@
 
     <section class="architecture-section" id="arquitectura">
       <div class="section-wrap architecture-inner">
-        <div class="architecture-copy"><p class="eyebrow light">Diseñado para el mundo real</p><h2>Una red local para trabajar. La nube para crecer.</h2><p>El dispositivo maestro concentra la operación y los equipos esclavos reciben el catálogo y envían comandas por la red del negocio. Cuando hay internet, sincronizas lo que quieras con tus servicios cloud.</p><a class="text-link light-link" href="#demo">Quiero verlo en acción <span>→</span></a></div>
+        <div class="architecture-copy"><p class="eyebrow light">Maestro + esclavos</p><h2>Una red local para vender. La nube para crecer.</h2><p>La tablet maestra concentra caja, catálogo, reportes e impresión. Los smartphones esclavos reciben el catálogo y envían comandas por la red del negocio. Cada pantalla hace lo que mejor sabe hacer.</p><a class="text-link light-link" href="#dispositivos">Ver la diferencia <span>→</span></a></div>
         <div class="flow-diagram" aria-label="Flujo de información de Easy POS LAN">
-          <div class="flow-node node-master"><span>◆</span><strong>Maestro</strong><small>Catálogo · caja · reportes</small></div>
+          <div class="flow-node node-master"><span>◆</span><strong>Maestro · tablet</strong><small>Caja · catálogo · tickets</small></div>
           <div class="flow-line"><i></i><small>LAN segura</small><i></i></div>
-          <div class="flow-slaves"><div class="flow-node"><span>◌</span><strong>Mesero 01</strong><small>Comandas</small></div><div class="flow-node"><span>◌</span><strong>Mesero 02</strong><small>Pedidos</small></div></div>
+          <div class="flow-slaves"><div class="flow-node"><span>◌</span><strong>Esclavo 01</strong><small>Comandas móvil</small></div><div class="flow-node"><span>◌</span><strong>Esclavo 02</strong><small>Pedidos móvil</small></div></div>
           <div class="cloud-node"><span>☁</span><div><strong>Cloud opcional</strong><small>Backups · menú QR · multi-sucursal</small></div></div>
         </div>
       </div>
     </section>
 
     <section class="content-section section-wrap" id="negocios">
-      <div class="split-section"><div class="section-heading"><p class="eyebrow">Crece sin cambiar de sistema</p><h2>Un POS que se adapta a tu giro.</h2><p>Comienza con lo esencial y activa las piezas que necesitas conforme tu operación madura.</p></div><div class="business-list"><div><span class="business-icon">✦</span><strong>Restaurantes y cafeterías</strong><small>Mesas, modificadores, cocina y menú por horario.</small></div><div><span class="business-icon">◇</span><strong>Retail y boutiques</strong><small>Variantes, tallas, inventario y venta a granel.</small></div><div><span class="business-icon">◫</span><strong>Multi-sucursal SaaS</strong><small>Negocios separados, reportes propios y nube opcional.</small></div></div></div>
-      <div class="limits-card"><div><span class="limits-label">Empieza ligero</span><h3>La operación que necesitas hoy, lista para escalar mañana.</h3></div><div class="limit-stat"><strong>9</strong><small>mesas en el plan inicial</small></div><div class="limit-stat accent"><strong>200</strong><small>mesas en el plan de crecimiento</small></div></div>
+      <div class="split-section"><div class="section-heading"><p class="eyebrow">Crece sin cambiar de sistema</p><h2>Un POS que se adapta a tu giro.</h2><p>Comienza con lo esencial y activa las piezas que necesitas conforme tu operación madura.</p></div><div class="business-list"><div><span class="business-icon">✦</span><strong>Restaurantes, bares y cafeterías</strong><small>Mesas, modificadores, cocina, comandas y menú por horario.</small></div><div><span class="business-icon">◇</span><strong>Retail, ropa y boutiques</strong><small>Variantes, tallas, inventario y catálogo de venta. Estamos trabajando con Mercado Libre para llevar productos a su ecosistema como afiliados.</small></div><div><span class="business-icon">◫</span><strong>Multi-sucursal</strong><small>Negocios separados, reportes propios y nube opcional para crecer sin perder control.</small></div></div></div>
+      <div class="marketplace-note"><span class="marketplace-mark">ML</span><div><strong>Mercado Libre · catálogo en camino</strong><small>Una línea de crecimiento para los giros de ropa: catálogo, afiliación y venta desde el ecosistema de Mercado Libre.</small></div></div>
     </section>
 
-    <section class="demo-section section-wrap" id="demo"><div class="demo-card"><div><p class="eyebrow light">Siguiente paso</p><h2>Haz que tu primer piloto se sienta como producto terminado.</h2><p>Valida tu flujo con un catálogo real, una impresora y tu equipo. La base ya está lista para crecer contigo.</p></div><a class="button button-white" href="#footer">Preparar mi piloto <span aria-hidden="true">↗</span></a></div></section>
+    <section class="membership-section section-wrap" id="planes" aria-labelledby="planes-title">
+      <div class="section-heading"><p class="eyebrow">Membresías por capacidad</p><h2 id="planes-title">Empieza con el tamaño de hoy.</h2><p>Para restaurantes y bares, la capacidad crece contigo. En retail se traduce a productos, variantes y sucursales.</p></div>
+      <div class="membership-grid" role="list" aria-label="Membresías de Easy POS LAN">
+        <article class="membership-card" role="listitem"><span class="membership-label">PARA ARRANCAR</span><h3>Free</h3><strong class="membership-capacity">6 <small>mesas</small></strong><ul><li>Caja y catálogo local</li><li>Comandas por LAN</li><li>Ticket térmico Bluetooth</li></ul><a href="#download">Ver disponibilidad <span>→</span></a></article>
+        <article class="membership-card membership-card--featured" role="listitem"><span class="membership-label">PARA CRECER</span><h3>Premium</h3><strong class="membership-capacity">30 <small>mesas</small></strong><ul><li>Todo lo de Free</li><li>Más dispositivos en operación</li><li>Reportes y nube opcional</li></ul><a href="#download">Ver disponibilidad <span>→</span></a></article>
+        <article class="membership-card" role="listitem"><span class="membership-label">PARA ESCALAR</span><h3>Platinum</h3><strong class="membership-capacity">200–300 <small>mesas</small></strong><ul><li>Operación de alta capacidad</li><li>Multi-sucursal y almacenes</li><li>Soporte para crecimiento</li></ul><a href="#download">Ver disponibilidad <span>→</span></a></article>
+      </div>
+    </section>
+
+    <section class="device-section section-wrap" id="dispositivos" aria-labelledby="dispositivos-title">
+      <div class="section-heading"><p class="eyebrow">Cada pantalla en su lugar</p><h2 id="dispositivos-title">Maestro grande. Esclavos prácticos.</h2><p>La venta se entiende mejor cuando el dispositivo acompaña el trabajo de cada persona.</p></div>
+      <div class="device-grid">
+        <article class="device-card device-card--tablet"><div class="device-card-icon">▣</div><div><span class="device-label">MAESTRO · TABLET</span><h3>La vista grande manda.</h3><p>Caja, catálogo, mesas, reportes y salida a impresora térmica Bluetooth en una pantalla cómoda para operar durante todo el turno.</p><div class="device-tags"><span>Tablet</span><span>Caja</span><span>Impresión</span></div></div></article>
+        <article class="device-card device-card--phone"><div class="device-card-icon">◌</div><div><span class="device-label">ESCLAVOS · SMARTPHONE</span><h3>El equipo se mueve.</h3><p>Meseros y vendedores consultan el catálogo, levantan pedidos y envían comandas desde un celular ligero y rápido.</p><div class="device-tags"><span>Smartphone</span><span>Comandas</span><span>LAN</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="download-section section-wrap" id="download" aria-labelledby="download-title">
+      <div class="download-card"><div><p class="eyebrow light">Consigue tu aplicativo móvil</p><h2 id="download-title">Disponible en tiendas<br /><em>muy pronto.</em></h2><p>Dejamos preparado el espacio para publicar Easy POS LAN en Google Play, App Store, Galaxy Store y AppGallery en cuanto terminemos cada alta y revisión.</p></div><div class="store-grid" role="list" aria-label="Tiendas donde se publicará Easy POS LAN"><a class="store-badge store-badge--play" href="#download" role="listitem"><span>▶</span><div><small>Publicación preparada</small><strong>Google Play</strong></div></a><a class="store-badge store-badge--apple" href="#download" role="listitem"><span>●</span><div><small>Publicación preparada</small><strong>App Store</strong></div></a><a class="store-badge store-badge--galaxy" href="#download" role="listitem"><span>✦</span><div><small>Publicación preparada</small><strong>Galaxy Store</strong></div></a><a class="store-badge store-badge--huawei" href="#download" role="listitem"><span>▦</span><div><small>Publicación preparada</small><strong>AppGallery</strong></div></a></div></div>
+    </section>
+
+    <section class="demo-section section-wrap" id="demo"><div class="demo-card"><div><p class="eyebrow light">Siguiente paso</p><h2>Tu operación lista para vender.</h2><p>Revisa el flujo con tus productos, dispositivos y giro. Easy POS LAN está pensado para salir a trabajar, no para quedarse en una presentación.</p></div><a class="button button-white" href="#download">Ver opciones de descarga <span aria-hidden="true">↗</span></a></div></section>
   </main>
 
   <footer class="site-footer" id="footer">
-    <div class="footer-main section-wrap"><div><a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">E</span><span>easy<span>pos</span> <small>LAN</small></span></a><p>Operación local. Crecimiento global.</p></div><div class="footer-links"><div><strong>Producto</strong><a href="#funciones">Funciones</a><a href="#arquitectura">Arquitectura</a><a href="#negocios">Negocios</a><a href="/">IRIsoft</a><a href="/pos-estudio/">POS Estudio</a></div><div><strong>Legal</strong><a href="/easy-pos-lan/legal/privacidad">Privacidad</a><a href="/easy-pos-lan/legal/terminos">Términos</a><a href="/easy-pos-lan/legal/soporte">Soporte</a></div></div></div>
+    <div class="footer-main section-wrap"><div><a class="brand footer-brand" href="#inicio"><img class="brand-mark" src="./assets/easy-pos-lan-icon.png" alt="" width="32" height="32" aria-hidden="true"><span>easy<span>pos</span> <small>LAN</small></span></a><p>Operación local. Crecimiento global.</p></div><div class="footer-links"><div><strong>Producto</strong><a href="#funciones">Funciones</a><a href="#flujo-venta">En acción</a><a href="#arquitectura">Arquitectura</a><a href="#planes">Membresías</a><a href="#download">Descarga</a><a href="/">IRIsoft</a></div><div><strong>Legal</strong><a href="/easy-pos-lan/legal/privacidad">Privacidad</a><a href="/easy-pos-lan/legal/terminos">Términos</a><a href="/easy-pos-lan/legal/soporte">Soporte</a></div></div></div>
     <div class="footer-bottom section-wrap"><span>© 2026 IRIsoft. Easy POS LAN.</span><span>Construido para vender con confianza.</span></div>
   </footer>
   <script src="landing.js" defer></script>
