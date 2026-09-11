@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFormValidation();
   initAiTerminal();
   initInteractiveScenes();
+  initContactBigBang();
 });
 
 /* ==========================================================================
@@ -117,6 +118,176 @@ function initScrollReveal() {
   revealElements.forEach(element => {
     revealObserver.observe(element);
   });
+}
+
+/* ==========================================================================
+   Contact Big Bang Entrance
+   ========================================================================== */
+function initContactBigBang() {
+  const contact = document.getElementById('contact');
+  const canvas = document.getElementById('contact-big-bang-canvas');
+  if (!contact || !canvas) return;
+
+  document.documentElement.classList.add('contact-bang-supported');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotionQuery.matches) {
+    contact.classList.add('contact-bang-complete');
+    return;
+  }
+
+  const context = canvas.getContext('2d');
+  if (!context) return;
+
+  let viewport = { width: 0, height: 0, ratio: 1 };
+  let particles = [];
+  let pendingTimer;
+  let burstFrame;
+  let hasStarted = false;
+  let isVisible = false;
+  let lastFrameTime = 0;
+
+  const resizeCanvas = () => {
+    const rect = contact.getBoundingClientRect();
+    viewport = {
+      width: rect.width,
+      height: rect.height,
+      ratio: Math.min(window.devicePixelRatio || 1, 1.5)
+    };
+    canvas.width = Math.round(viewport.width * viewport.ratio);
+    canvas.height = Math.round(viewport.height * viewport.ratio);
+    canvas.style.width = `${viewport.width}px`;
+    canvas.style.height = `${viewport.height}px`;
+    context.setTransform(viewport.ratio, 0, 0, viewport.ratio, 0, 0);
+  };
+
+  const createParticles = () => {
+    const centerX = viewport.width / 2;
+    const centerY = viewport.height * 0.52;
+    const colors = ['#56e6ff', '#a17cff', '#ffffff', '#25d366', '#ff5fba'];
+    particles = Array.from({ length: 132 }, (_, index) => {
+      const angle = (index / 132) * Math.PI * 2 + (Math.random() - 0.5) * 0.18;
+      const velocity = 0.35 + Math.random() * 0.9;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      return {
+        angle,
+        cos,
+        sin,
+        distance: 8 + Math.random() * 34,
+        velocity,
+        travel: velocity * Math.max(viewport.width, viewport.height) * 0.58,
+        size: 1.5 + Math.random() * 3.2,
+        trail: 24 + Math.random() * 52,
+        color: colors[index % colors.length],
+        centerX,
+        centerY
+      };
+    });
+  };
+
+  const drawBurst = (startTime) => {
+    const now = performance.now();
+    if (lastFrameTime && now - lastFrameTime < 20) {
+      burstFrame = window.requestAnimationFrame(() => drawBurst(startTime));
+      return;
+    }
+    lastFrameTime = now;
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / 2200, 1);
+    const eased = 1 - ((1 - progress) ** 3);
+    context.clearRect(0, 0, viewport.width, viewport.height);
+    context.globalCompositeOperation = 'lighter';
+
+    particles.forEach((particle) => {
+      const distance = particle.distance + eased * particle.travel;
+      const x = particle.centerX + particle.cos * distance;
+      const y = particle.centerY + particle.sin * distance;
+      const trailDistance = Math.max(3, distance - particle.trail * (1 - progress * 0.5));
+      const trailX = particle.centerX + particle.cos * trailDistance;
+      const trailY = particle.centerY + particle.sin * trailDistance;
+      const alpha = Math.max(0, 1 - Math.max(0, progress - 0.6) / 0.4);
+
+      context.beginPath();
+      context.moveTo(trailX, trailY);
+      context.lineTo(x, y);
+      context.strokeStyle = particle.color;
+      context.globalAlpha = alpha * 0.78;
+      context.lineWidth = Math.max(1, particle.size);
+      context.stroke();
+
+      context.beginPath();
+      context.arc(x, y, particle.size * (1 + progress * 0.4), 0, Math.PI * 2);
+      context.fillStyle = particle.color;
+      context.globalAlpha = alpha;
+      context.fill();
+    });
+
+    context.globalAlpha = Math.max(0, 1 - progress);
+    context.beginPath();
+    context.arc(viewport.width / 2, viewport.height * 0.52, 28 + eased * 120, 0, Math.PI * 2);
+    context.strokeStyle = '#76eaff';
+    context.lineWidth = 2.5;
+    context.stroke();
+    context.globalAlpha = 1;
+    context.globalCompositeOperation = 'source-over';
+
+    if (progress < 1) {
+      burstFrame = window.requestAnimationFrame(() => drawBurst(startTime));
+    } else {
+      context.clearRect(0, 0, viewport.width, viewport.height);
+      contact.classList.remove('contact-bang-burst');
+      contact.classList.add('contact-bang-complete');
+    }
+  };
+
+  const launch = () => {
+    resizeCanvas();
+    createParticles();
+    lastFrameTime = 0;
+    contact.classList.remove('contact-bang-pending');
+    contact.classList.add('contact-bang-burst');
+    burstFrame = window.requestAnimationFrame(() => drawBurst(performance.now()));
+  };
+
+  const schedule = () => {
+    if (hasStarted || pendingTimer) return;
+    contact.classList.add('contact-bang-pending');
+    pendingTimer = window.setTimeout(() => {
+      pendingTimer = null;
+      if (!isVisible) {
+        contact.classList.remove('contact-bang-pending');
+        return;
+      }
+      hasStarted = true;
+      launch();
+    }, 6000);
+  };
+
+  const observer = new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+    if (isVisible) {
+      schedule();
+    } else if (pendingTimer) {
+      window.clearTimeout(pendingTimer);
+      pendingTimer = null;
+      contact.classList.remove('contact-bang-pending');
+    }
+  }, { threshold: 0.2 });
+
+  observer.observe(contact);
+  if (window.location.hash === '#contact') {
+    window.setTimeout(() => {
+      const rect = contact.getBoundingClientRect();
+      isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+      if (isVisible) schedule();
+    }, 180);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('beforeunload', () => {
+    if (pendingTimer) window.clearTimeout(pendingTimer);
+    if (burstFrame) window.cancelAnimationFrame(burstFrame);
+    observer.disconnect();
+  }, { once: true });
 }
 
 /* ==========================================================================
