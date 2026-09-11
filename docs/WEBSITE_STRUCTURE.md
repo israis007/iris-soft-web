@@ -8,7 +8,6 @@ IRIsoft funciona como un único portal y un único hosting. La portada presenta 
 iris-soft-web/
 ├── index.html                 # Página principal de IRIsoft
 ├── marketing.html             # Creative Studio / servicios
-├── proyectos.html             # Portafolio de productos y colaboraciones
 ├── easy-pos-lan/              # Landing de Easy POS LAN
 │   ├── index.html
 │   └── legal/
@@ -24,7 +23,6 @@ iris-soft-web/
 - `https://irisoft.com.mx/easy-pos-lan/` — producto Easy POS LAN.
 - `https://irisoft.com.mx/pos-estudio/` — producto POS Estudio.
 - `https://irisoft.com.mx/marketing.html` — servicios de diseño, web y marketing.
-- `https://irisoft.com.mx/proyectos.html` — productos propios y colaboraciones.
 
 Los alias `/easypos` y `/api-studio` redirigen a las rutas canónicas. Las páginas de producto ya incluyen navegación de regreso a IRIsoft y enlaces cruzados.
 

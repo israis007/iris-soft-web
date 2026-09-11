@@ -22,7 +22,7 @@
   <title>IRIsoft | Creative Studio & Marketing Digital Premium</title>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=orbit-deck-v1">
 </head>
 
 <body>
@@ -40,8 +40,7 @@
         <a href="index.html#hero" class="nav-link">Inicio</a>
         <a href="index.html#quienes-somos" class="nav-link">Quiénes Somos</a>
         <a href="index.html#colaboraciones" class="nav-link">Colaboraciones</a>
-        <a href="#marketing-hero" class="nav-link active" style="color: var(--accent-cyan); font-weight: 700;">Diseño y
-          Marketing</a>
+        <a href="marketing.html" class="nav-link" aria-current="page">Diseño y Marketing</a>
         <a href="index.html#showcase" class="nav-link">Nuestras Apps</a>
         <a href="index.html#contact" class="nav-link">Contacto</a>
       </nav>
@@ -494,22 +493,47 @@
   <!-- ==========================================================================
        Footer
        ========================================================================== -->
-  <footer class="main-footer">
+  <footer id="footer" class="main-footer">
+    <span class="footer-aura footer-aura--one" aria-hidden="true"></span>
+    <span class="footer-aura footer-aura--two" aria-hidden="true"></span>
     <div class="footer-container">
-      <div class="footer-logo">
-        <img src="resources/logo_dark_theme.png" alt="IRIsoft Logo" class="logo-img footer-logo-img">
+      <div class="footer-main-grid">
+        <div class="footer-brand-panel">
+          <a href="index.html#hero" class="footer-logo" aria-label="Volver al inicio de IRIsoft">
+            <img src="resources/logo_dark_theme.png" alt="IRIsoft Logo" class="logo-img footer-logo-img">
+          </a>
+          <span class="footer-kicker">Software · Diseño · Consultoría TI</span>
+          <p>Construimos experiencias digitales claras, rápidas y listas para crecer contigo.</p>
+          <a class="footer-email" href="mailto:soporte@irisoft.com.mx">soporte@irisoft.com.mx <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="footer-column">
+          <span class="footer-heading">Explora</span>
+          <a href="index.html#hero" class="footer-link">Inicio</a>
+          <a href="index.html#quienes-somos" class="footer-link">Quiénes Somos</a>
+          <a href="index.html#colaboraciones" class="footer-link">Colaboraciones</a>
+          <a href="#marketing-hero" class="footer-link">Diseño y Marketing</a>
+          <a href="index.html#showcase" class="footer-link">Nuestras Apps</a>
+        </div>
+
+        <div class="footer-column">
+          <span class="footer-heading">Conecta</span>
+          <a href="https://wa.me/525659058943" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
+          <a href="https://www.facebook.com/irisoftdevelopment/" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
+          <a href="https://t.me/+525659058943" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram</a>
+          <a href="mailto:soporte@irisoft.com.mx" class="footer-link">Correo de soporte</a>
+        </div>
+
+        <div class="footer-availability">
+          <span class="footer-status"><i aria-hidden="true"></i>Disponible para nuevos proyectos</span>
+          <h3>¿Se te ocurrió algo? Lo aterrizamos y lo hacemos realidad.</h3>
+          <a href="index.html#contact" class="footer-cta">Hablemos <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <a href="index.html#hero" class="footer-link">Inicio</a>
-        <a href="index.html#quienes-somos" class="footer-link">Quiénes Somos</a>
-        <a href="index.html#colaboraciones" class="footer-link">Colaboraciones</a>
-        <a href="#marketing-hero" class="footer-link">Diseño y Marketing</a>
-        <a href="index.html#showcase" class="footer-link">Nuestras Apps</a>
-      </div>
-
-      <div class="footer-copy">
-        &copy; 2026 IRIsoft. Todos los derechos reservados. Diseñado por IRIsoft & Gemini.
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2026 IRIsoft. Todos los derechos reservados.</span>
+        <span class="footer-tagline">Tecnología con Pasión.</span>
       </div>
     </div>
   </footer>

@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="IRIsoft | Desarrollo Móvil, Web, Diseño & Staffing Corporativo">
   <meta property="og:description"
-    content="Soluciones de desarrollo de software, Easy POS LAN y POS Estudio, consultoría y marketing digital potenciado por Inteligencia Artificial.">
+    content="Soluciones de desarrollo de software, Easy POS LAN y POST Estudio, consultoría y marketing digital potenciado por Inteligencia Artificial.">
   <meta property="og:image" content="https://irisoft.com.mx/resources/new_logo_dark.png">
   <meta property="og:url" content="https://irisoft.com.mx/">
   <meta property="og:site_name" content="IRIsoft">
@@ -25,7 +25,7 @@
   <title>IRIsoft | Desarrollo de Apps, Web, Creative Studio & Staffing</title>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=orbit-deck-v1">
 </head>
 
 <body>
@@ -44,7 +44,6 @@
         <a href="#quienes-somos" class="nav-link">Quiénes Somos</a>
         <a href="#colaboraciones" class="nav-link">Colaboraciones</a>
         <a href="marketing.html" class="nav-link">Diseño y Marketing</a>
-        <a href="proyectos.html" class="nav-link">Proyectos</a>
         <a href="#showcase" class="nav-link">Nuestras Apps</a>
         <a href="#contact" class="nav-link">Contacto</a>
       </nav>
@@ -82,6 +81,7 @@
          Hero / Inicio Section
          ========================================================================== -->
     <section class="hero-section" id="hero">
+      <canvas class="hero-meteor-canvas" id="hero-meteor-canvas" aria-hidden="true"></canvas>
       <div class="hero-content">
         <h1>
           <span class="hero-accent-secondary">Soluciones de</span>
@@ -154,32 +154,37 @@
       </div>
 
       <div class="hero-visual">
-        <div class="tech-orb"></div>
-        <div class="tech-orb-inner"></div>
+        <div class="hero-orb-stage">
+          <div class="tech-orb"></div>
+          <div class="tech-orb-inner"></div>
+        </div>
       </div>
     </section>
 
     <!-- ==========================================================================
          AI-Accelerated Workflow Banner
          ========================================================================== -->
-    <div class="ai-banner-container reveal-on-scroll">
+    <div class="ai-banner-container reveal-on-scroll" id="ai-lab">
       <div class="ai-banner glass-card">
         <div class="ai-banner-content">
           <span class="ai-tag">Tecnología de Vanguardia</span>
           <h2 class="ai-banner-title">Potenciado por Inteligencia Artificial</h2>
-          <p class="ai-banner-desc">En IRIsoft adoptamos un enfoque metodológico de vanguardia al integrar un robusto
-            ecosistema de nueve inteligencias artificiales especializadas en nuestro flujo de trabajo. Para el
-            desarrollo de software y la ingeniería de código, combinamos la asistencia inteligente de
-            <strong>Antigravity</strong>, la potencia de análisis y razonamiento de <strong>Gemini</strong>, la
-            versatilidad de <strong>ChatGPT</strong> y la precisión lógica de <strong>Claude</strong> para
-            refactorización. El diseño visual y de marca se potencian mediante el arte generativo hiperrealista de
-            <strong>Midjourney</strong> y la composición ágil con las herramientas inteligentes de <strong>Canva
-              Pro</strong>. Asimismo, optimizamos la investigación de datos, la automatización operativa y la
-            localización de contenidos mediante modelos especializados como <strong>Qwen</strong>, <strong>Kimi</strong>
-            y <strong>Manus</strong>. Esta integración sinérgica nos permite acelerar el desarrollo y la entrega de
-            soluciones hasta en un 40%, garantizando la máxima eficiencia y adherencia a las mejores prácticas de la
-            industria.
-          </p>
+          <p class="ai-banner-desc">Nueve especialistas trabajando en sincronía: cada uno entra en acción cuando el
+            proyecto necesita una idea, una decisión técnica, una pieza visual o una automatización.</p>
+          <div class="ai-terminal" id="ai-terminal" aria-live="polite">
+            <div class="ai-terminal-bar">
+              <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-path">irisoft://ai-pipeline</span>
+              <span class="terminal-live">LIVE</span>
+            </div>
+            <div class="ai-terminal-body">
+              <div class="terminal-prompt"><span aria-hidden="true">&gt;</span><span id="ai-terminal-command">boot
+                  --specialists</span><span class="terminal-caret" aria-hidden="true"></span></div>
+              <div class="terminal-output" id="ai-terminal-output">
+                <span class="terminal-line terminal-line--muted">Cargando capacidades...</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="ai-logos-container">
@@ -336,6 +341,9 @@
          Quiénes Somos Section
          ========================================================================== -->
     <section class="section-container reveal-on-scroll" id="quienes-somos">
+      <div class="about-singularity" id="about-singularity" aria-hidden="true">
+        <canvas id="about-singularity-canvas"></canvas>
+      </div>
       <div class="section-header">
         <h2 class="section-title">Quiénes Somos</h2>
         <p class="section-subtitle">IRIsoft es un estudio de ingeniería de software y diseño digital boutique
@@ -349,10 +357,17 @@
           <p>Contamos con una sólida trayectoria en ingeniería de software, especializándonos en el diseño de soluciones
             de alto rendimiento, arquitecturas desacopladas y código altamente mantenible. Acompañamos a las
             organizaciones a destrabar cuellos de botella técnicos, optimizar procesos de desarrollo y entregar valor de
-            forma continua.</p>
-          <p>Dominamos un ecosistema integral que conecta el desarrollo móvil, las aplicaciones web modernas,
-            infraestructuras robustas de backend y flujos ágiles de CI/CD, permitiendo materializar proyectos complejos
-            con la máxima calidad y velocidad.</p>
+            forma continua, tanto al construir un producto desde cero como al recuperar uno que ya está en marcha.</p>
+          <p>Conectamos aplicaciones móviles, sitios web, APIs, bases de datos e infraestructuras robustas de backend
+            dentro de un mismo flujo de trabajo. Automatizamos compilaciones, pruebas, revisiones y despliegues con
+            prácticas DevOps y CI/CD para que cada cambio llegue con trazabilidad, seguridad y la menor fricción posible,
+            incluso cuando el proyecto tiene integraciones complejas o código legado.</p>
+
+          <h3>Desarrollo Mobile</h3>
+          <p>Construimos experiencias móviles nativas y multiplataforma para Android, iOS y Flutter, desde productos
+            comerciales hasta herramientas internas con operación offline, sincronización segura, Bluetooth,
+            notificaciones y publicación en tiendas. Cada app nace con una base sólida para crecer sin sacrificar
+            velocidad, estabilidad ni una experiencia clara para quien la usa.</p>
 
           <div class="tech-pills">
             <span class="pill">Android SDK</span>
@@ -372,6 +387,14 @@
             <span class="pill">GitHub Actions</span>
             <span class="pill">Jenkins</span>
             <span class="pill">APIs de IA & LLMs</span>
+            <span class="pill">Dart</span>
+            <span class="pill">React</span>
+            <span class="pill">Next.js</span>
+            <span class="pill">Docker</span>
+            <span class="pill">REST APIs</span>
+            <span class="pill">GraphQL</span>
+            <span class="pill">PostgreSQL</span>
+            <span class="pill">Figma</span>
           </div>
         </div>
 
@@ -426,6 +449,26 @@
                 Actions, Jenkins) para garantizar entregas ágiles y libres de errores manuales.</p>
             </div>
           </div>
+
+          <!-- Architecture Card 4 -->
+          <div class="arch-card glass-card">
+            <div class="arch-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="m7 16 3.5-4 3 2 4.5-6"></path>
+                <circle cx="7" cy="16" r="1"></circle>
+                <circle cx="10.5" cy="12" r="1"></circle>
+                <circle cx="13.5" cy="14" r="1"></circle>
+                <circle cx="18" cy="8" r="1"></circle>
+              </svg>
+            </div>
+            <div>
+              <h4>Calidad & Observabilidad</h4>
+              <p>Medimos rendimiento, errores y salud de los servicios con métricas, logs y monitoreo para detectar
+                riesgos antes de que lleguen a producción.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -442,7 +485,10 @@
 
       <!-- Professional Timeline path -->
       <!-- 3D Flip Cards Grid for Collaborations -->
-      <div class="colab-grid">
+      <div class="colab-snake" id="colab-snake" aria-hidden="true">
+        <canvas id="colab-snake-canvas"></canvas>
+      </div>
+      <div class="colab-grid colab-galaxy" id="colab-galaxy" aria-label="Selecciona una colaboración para ver sus detalles">
         <!-- Card 1: Quetzalcóatl Sistemas -->
         <div class="colab-card">
           <div class="colab-card-inner">
@@ -453,7 +499,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2023 - Actualidad</span>
-                <h4>Desarrollo Móvil</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
                   <li>Desarrollo de aplicaciones móviles multiplataforma con Flutter.</li>
                   <li>Migración de aplicativos nativos críticos a Android 13 y 16 bajo MVVM + Clean Architecture.</li>
@@ -489,7 +535,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2024 - 2025</span>
-                <h4>Desarrollo Móvil y SDKs</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
                   <li>Refactorización integral de Java a Kotlin en aplicaciones masivas y presenciales de firma digital.
                   </li>
@@ -532,7 +578,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2023</span>
-                <h4>Desarrollo Móvil</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
                   <li>Certificación oficial y especialización en la plataforma financiera Backbase.</li>
                   <li>Resolución y depuración de bugs en aplicativos bancarios de alta transaccionalidad.</li>
@@ -567,7 +613,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2020 - 2023</span>
-                <h4>Desarrollo Móvil</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
                   <li>Desarrollo desde cero de la aplicación de Banca Móvil y publicación exitosa.</li>
                   <li>Implementación del módulo de contactos, transferencias y pago de servicios.</li>
@@ -611,7 +657,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2023 - 2024</span>
-                <h4>Desarrollo Móvil Sr</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
                   <li>Corrección del apartado de seguimiento de envíos en producción.</li>
                   <li>Migración progresiva del código base de Liverpool a Suburbia Pocket.</li>
@@ -654,7 +700,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2022 - 2023</span>
-                <h4>Desarrollo Móvil Nativo</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
                   <li>Soporte y desarrollo nativo enfocado en navegación avanzada de rutas.</li>
                   <li>Creación desde cero de nuevos módulos funcionales y consumo de APIs REST.</li>
@@ -689,7 +735,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2023 - 2024</span>
-                <h4>Android Developer Consultant</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
                   <li>Soporte técnico a la aplicación nativa para terminales de tienda Oxxo (Inventarios).</li>
                   <li>Solución eficiente de bugs de alta prioridad reportados en producción.</li>
@@ -735,7 +781,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2021 - 2022</span>
-                <h4>Desarrollo Móvil Sr</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
                   <li>Soporte técnico continuo y evolución de la SuperApp financiera de Santander.</li>
                   <li>Detección, diagnóstico y corrección ágil de bugs transaccionales complejos.</li>
@@ -781,10 +827,12 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2024</span>
-                <h4>Desarrollo Móvil / QA</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
-                  <li>Soporte técnico y evolutivos en el ecosistema móvil de baz superapp.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Desarrollo de la aplicación VAS para comprar digitalmente tarjetas de regalo y productos de prepago como Netflix, Liverpool y otros servicios.</li>
+                  <li>Implementación de nuevos servicios para este objetivo, solución de bugs y entrega de mejoras listas para QA.</li>
+                  <li>Migración de una arquitectura BI hacia MVVM, con vistas que comenzaban a pasar de XML a Android Compose, LiveData y los primeros flujos con corutinas.</li>
+                  <li>Calidad con SonarQube: cobertura mínima de 80% y complejidad de clases no mayor a 30%, bajo una dinámica Scrum de planning, daily y code review.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -825,10 +873,12 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2024</span>
-                <h4>Consultoría de Desarrollo Móvil</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
-                  <li>Desarrollo de proyectos estratégicos para la marca Italika.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Migración progresiva de vistas XML a Android Compose para modernizar la experiencia del aplicativo de Italika.</li>
+                  <li>Mejoras al carrusel de productos y ajustes de layouts para que las motos y sus contenidos respetaran correctamente los márgenes de pantalla.</li>
+                  <li>Corrección de bugs, estabilidad y mejoras de desempeño en los flujos existentes del aplicativo.</li>
+                  <li>Aplicación de las reglas de calidad de Grupo Salinas con SonarQube: cobertura mínima de 80% y complejidad de clases no mayor a 30%.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -869,10 +919,11 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2022 - 2023</span>
-                <h4>Desarrollo Móvil Sr</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
-                  <li>Consultoría y desarrollo móvil para la plataforma financiera Banamex.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Integración de Adobe Analytics en la aplicación de cliente Citibanamex para instrumentar el tagueo de vistas.</li>
+                  <li>Definición de eventos para conocer qué secciones frecuenta más el usuario y habilitar una lectura más útil de su interacción.</li>
+                  <li>Soporte a experiencias de banners personalizados, promociones y nuevos servicios basados en el comportamiento del aplicativo.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -913,10 +964,12 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2023</span>
-                <h4>Desarrollo Móvil Sr</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
-                  <li>Soporte técnico y evolución en la plataforma móvil corporativa Zeuz.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Desarrollo de KPIs y nuevas funciones para la aplicación corporativa Zeuz, con módulos de uso exclusivo para empleados.</li>
+                  <li>Aplicación pixel perfect en las interfaces y evolución de flujos internos que no se publican fuera del ecosistema corporativo.</li>
+                  <li>Implementación de reglas de calidad de Grupo Salinas con SonarQube: cobertura mínima de 80% y complejidad de clases no mayor a 30%.</li>
+                  <li>Mantenimiento de vistas XML y primeros pasos de migración hacia LiveData y corutinas, sin utilizar Compose todavía.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -957,10 +1010,11 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2022</span>
-                <h4>Desarrollo Móvil Sr</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
-                  <li>Consultoría y desarrollo móvil para la entidad financiera ConsuBanco.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Rediseño y optimización del flujo de créditos de ConsuBanco, con levantamiento de información y planificación de nuevas mejoras.</li>
+                  <li>Preparación de entregables para QA, solución de errores y mejoras de rendimiento del aplicativo.</li>
+                  <li>Evolución de una base tecnológica con XML y RxJava, comenzando la migración progresiva hacia LiveData y corutinas.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -997,10 +1051,11 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2021 - 2022</span>
-                <h4>Consultor Móvil Sr</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
-                  <li>Liderazgo técnico y soporte al portafolio de clientes de la consultora.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Desarrollo y soporte de soluciones empresariales para distintos clientes del portafolio de la consultora.</li>
+                  <li>Participación en una experiencia de desarrollo multiplataforma con React para ampliar la cobertura tecnológica del equipo.</li>
+                  <li>Integración de módulos, atención de incidencias y mejoras evolutivas con foco en entregas mantenibles.</li>
                 </ul>
               </div>
               <a href="https://www.axity.com/" target="_blank" rel="noopener noreferrer" class="verified-link">
@@ -1030,10 +1085,11 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2021</span>
-                <h4>Desarrollo Móvil</h4>
+                <h4>Desarrollo Mobile</h4>
                 <ul class="colab-features">
-                  <li>Consultoría técnica de movilidad para PepsiCo Latin America.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Desarrollo para MC1, compañía brasileña que trabajaba con PepsiCo, coordinando actividades y ceremonias Scrum mediante equipos distribuidos y Skype.</li>
+                  <li>Análisis de datos del aplicativo para estudiar estadísticas de ventas y planear mejoras en las rutas de los camiones de reparto.</li>
+                  <li>Solución de bugs, nuevas experiencias de usuario y mejoras de rendimiento sobre un proyecto legado construido con Java y RxJava.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -1047,7 +1103,7 @@
                   </svg>
                 </a>
                 <a href="https://www.pepsico.com.mx/" target="_blank" rel="noopener noreferrer" class="verified-link">
-                  Sitio Pepsi
+                  Sitio PepsiCo
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -1075,10 +1131,12 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2021</span>
-                <h4>Desarrollo Móvil</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
-                  <li>Desarrollo nativo Android y consultoría especializada de software.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Desarrollo nativo Android de un flujo fintech para levantar información y evaluar solicitudes de crédito.</li>
+                  <li>Implementación de captura de fotografías, INE, datos generales y ubicación para integrar el expediente del usuario.</li>
+                  <li>Construcción de la experiencia de una banca emergente enfocada en otorgar créditos, independiente del negocio de empeños.</li>
+                  <li>Aplicativo con XML, LiveData y corutinas; Compose todavía no formaba parte de la solución.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -1120,10 +1178,12 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2020 - 2021</span>
-                <h4>Android Developer Consultant</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
-                  <li>Consultoría y desarrollo móvil para FlashMobile y RedDog.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Rediseño desde cero de la aplicación, migrando una base Android 3.0 hacia una experiencia alineada con Material Design.</li>
+                  <li>Aplicativo para la venta mayorista de recargas de tiempo aire, con historial de transacciones, ventas, saldo y datos generales.</li>
+                  <li>Integración de la pasarela de pago PayU para habilitar la compra y distribución de recargas a proveedores.</li>
+                  <li>Construcción de una experiencia más clara y moderna para operadores que posteriormente comercializaban las recargas al menudeo.</li>
                 </ul>
               </div>
               <div class="colab-links-container">
@@ -1160,10 +1220,12 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2018</span>
-                <h4>Android Developer</h4>
+                <h4>Desarrollo Backend</h4>
                 <ul class="colab-features">
-                  <li>Desarrollo de aplicaciones bancarias y de seguros para clientes de Everis.</li>
-                  <li>Detalles del resumen de actividades próximamente...</li>
+                  <li>Desarrollo backend para aplicativos de Telcel enfocados en la conciliación de facturas de cadenas comerciales.</li>
+                  <li>Preparación de scripts, cambios de base de datos y despliegues mediante Jenkins, atendiendo nuevos requerimientos y mejoras solicitadas por el cliente.</li>
+                  <li>Optimización de stored procedures en Oracle y procesos de lectura para agilizar la conciliación semanal de facturas.</li>
+                  <li>Reducción de ciclos de conciliación de aproximadamente dos horas a cerca de 15 minutos en procesos de alto volumen.</li>
                 </ul>
               </div>
               <a href="https://www.nttdata.com/" target="_blank" rel="noopener noreferrer" class="verified-link">
@@ -1193,7 +1255,7 @@
             <div class="colab-card-back">
               <div>
                 <span class="timeline-date">2018 - 2019</span>
-                <h4>Desarrollo Móvil</h4>
+                <h4>Desarrollo Android</h4>
                 <ul class="colab-features">
                   <li>Optimización y soporte de la aplicación nativa para la renovación de planes tarifarios Telcel,
                     adaptada para tabletas Samsung A8.</li>
@@ -1230,115 +1292,38 @@
           </div>
         </div>
       </div>
+      <div class="colab-detail-panel" id="colab-detail-panel" aria-live="polite">
+        <div class="colab-detail-placeholder">
+          <span class="colab-detail-placeholder-icon" aria-hidden="true">✦</span>
+          <p>Selecciona una colaboración de la galaxia para conocer el proyecto.</p>
+        </div>
+      </div>
     </section>
 
     <!-- ==========================================================================
-         Diseño y Marketing Digital Section
+         Diseño y Marketing Digital Preview
          ========================================================================== -->
-    <section class="section-container reveal-on-scroll" id="marketing"
-      style="border-top: 1px solid var(--border-color);">
-      <div class="section-header">
-        <h2 class="section-title">Diseño y Marketing Digital</h2>
-        <p class="section-subtitle">Fusionamos el arte visual clásico con herramientas de Inteligencia Artificial para
-          crear impactos memorables y de alta conversión.</p>
+    <section class="marketing-preview-section reveal-on-scroll" id="marketing">
+      <div class="marketing-preview-video" aria-hidden="true">
+        <video src="resources/videos/background.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <div class="marketing-preview-video-overlay"></div>
       </div>
 
-      <div class="marketing-grid">
-        <div class="marketing-services">
-          <!-- Service 1 -->
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
-            </div>
-            <div class="service-info">
-              <h3>Diseño Gráfico & Canva Pro</h3>
-              <p>Identidades de marca, mockups comerciales y material promocional diseñado con la máxima fineza
-                utilizando flujos Canva Pro y Photoshop.</p>
-            </div>
-          </div>
-
-          <!-- Service 2 -->
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 7a2 2 0 0 0-2-2h-4l-3-3H10L7 5H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7Z">
-                </path>
-                <circle cx="12" cy="13" r="4"></circle>
-              </svg>
-            </div>
-            <div class="service-info">
-              <h3>Edición Fotográfica y Retoque IA</h3>
-              <p>Edición fina de luces, fondos, iluminación y correcciones de textura sobre fotografías de producto o
-                corporativas aceleradas por IA local.</p>
-            </div>
-          </div>
-
-          <!-- Service 3 -->
-          <div class="service-card glass-card">
-            <div class="service-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-                <line x1="7" y1="2" x2="7" y2="22"></line>
-                <line x1="17" y1="2" x2="17" y2="22"></line>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <line x1="2" y1="7" x2="7" y2="7"></line>
-                <line x1="2" y1="17" x2="7" y2="17"></line>
-                <line x1="17" y1="17" x2="22" y2="17"></line>
-                <line x1="17" y1="7" x2="22" y2="7"></line>
-              </svg>
-            </div>
-            <div class="service-info">
-              <h3>Creación de Animaciones y Videos</h3>
-              <p>Producción de animaciones promocionales, micro-videos comerciales de alto impacto y creativos
-                enriquecidos por modelos generativos de IA.</p>
-            </div>
-          </div>
-          <!-- CTA to full design and marketing page -->
-          <div style="margin-top: 2rem;">
-            <a href="marketing.html" class="btn btn-primary">
-              Visitar Creative Studio & Marketing
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="marketing-visual">
-          <div class="marketing-box glass-card">
-            <div class="marketing-canvas-bg"></div>
-            <div class="floating-asset floating-asset-1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polygon points="12 2 2 22 22 22"></polygon>
-              </svg>
-              Branding
-            </div>
-            <div class="floating-asset floating-asset-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              High Converting
-            </div>
-            <div class="floating-asset floating-asset-3">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path
-                  d="m12 3-1.912 5.886H3.894l4.948 3.596L6.93 18.368 12 14.772l5.07 3.596-1.912-5.886 4.948-3.596h-6.194L12 3Z">
-                </path>
-              </svg>
-              AI Design
-            </div>
-          </div>
-        </div>
+      <div class="marketing-preview-content">
+        <span class="ai-tag">IRIsoft Creative Studio</span>
+        <h2>Diseño que se mueve. Estrategia que conecta.</h2>
+        <p>
+          Creamos identidades visuales, videos comerciales, contenido para redes y automatizaciones con Inteligencia
+          Artificial para que tu marca se vea, se entienda y convierta.
+        </p>
+        <a href="marketing.html" class="btn btn-primary">
+          Ver más detalles
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
       </div>
     </section>
 
@@ -1358,18 +1343,17 @@
           <div class="carousel-track" id="carousel-track">
 
             <!-- Slide 1: Easy POS LAN -->
-            <div class="carousel-slide" id="slide-easypos">
+            <div class="carousel-slide is-active" id="slide-easypos">
               <div class="product-card product-card--easypos glass-card">
                 <div class="easypos-info">
-                  <img class="product-icon-badge" src="easy-pos-lan/assets/icon-2048.png" alt="Icono de Easy POS LAN" width="64" height="64">
+                  <img class="product-icon-badge" src="easy-pos-lan/assets/icon-2048.png?v=2" alt="Icono oficial de Easy POS LAN" width="64" height="64">
                   <span class="product-eyebrow"><span class="product-status-dot" aria-hidden="true"></span>Producto disponible</span>
                   <h3>Easy POS LAN</h3>
-                  <div class="easypos-tagline">Sistema de Punto de Venta Local en Red</div>
-                  <p class="easypos-desc">Un sistema robusto de punto de venta (POS) móvil e híbrido para restaurantes y
-                    comercios con arquitectura <strong>Maestro/Esclavo</strong>. Completamente estabilizado para evitar
-                    fallos en red local LAN, corrigiendo problemas de mapeo SQLite (de snake_case a camelCase) y
-                    desbordamientos en dashboards. Desarrollado con un pipeline de lanzamiento automático y alertas
-                    automáticas de compilación a Telegram.</p>
+                  <div class="easypos-tagline">Punto de venta para tiendas, restaurantes y bares</div>
+                  <p class="easypos-desc">Un sistema de punto de venta móvil y local para tiendas de ropa, boutiques,
+                    restaurantes, bares y comercios que venden directo al cliente. Administra catálogo, variantes,
+                    mesas y comandas, cobra y envía tickets a impresoras térmicas Bluetooth, incluso cuando el internet
+                    falla.</p>
 
                   <div class="easypos-features">
                     <div class="easypos-feature">
@@ -1377,32 +1361,31 @@
                         stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="20 6 9 17 4 12"></polyline>
                       </svg>
-                      Arquitectura Maestro/Esclavo local (Tablet central de caja y smartphones de comanderos)
+                      Catálogo para ropa, restaurantes, bares y comercios con variantes, precios y existencias
                     </div>
                     <div class="easypos-feature">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                         stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="20 6 9 17 4 12"></polyline>
                       </svg>
-                      Operación Offline-First resiliente con base de datos local SQLite y Hive
+                      Ventas, mesas y comandas sincronizadas desde la LAN, aunque falle el internet
                     </div>
                     <div class="easypos-feature">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
                         stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="20 6 9 17 4 12"></polyline>
                       </svg>
-                      Pipeline automatizado de compilación (lanzar_release.sh) y notificaciones Telegram
+                      Tickets e impresión térmica por Bluetooth para entregar la venta al cliente
                     </div>
                   </div>
 
                   <div class="product-actions">
                     <a href="/easy-pos-lan/" class="btn btn-primary">
-                      Ver landing
+                      Visitar Sitio
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
                       </svg>
                     </a>
-                    <a href="#contact" class="btn btn-secondary">Solicitar demo</a>
                   </div>
                 </div>
 
@@ -1411,30 +1394,27 @@
                     <div class="mockup-screen">
                       <div class="mockup-header">
                         <span>EASY POS LAN</span>
-                        <span>LOCAL LAN: ok</span>
+                        <span><i class="pos-live-dot"></i>VENTA ACTIVA</span>
                       </div>
-                      <div class="mockup-camera" style="border-style: solid; border-color: var(--accent-indigo);">
-                        <!-- POS Graph / Sale simulated graphic instead of camera scanner -->
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
-                          style="color: var(--accent-cyan);">
-                          <line x1="18" y1="20" x2="18" y2="10"></line>
-                          <line x1="12" y1="20" x2="12" y2="4"></line>
-                          <line x1="6" y1="20" x2="6" y2="14"></line>
-                        </svg>
+                      <div class="pos-sale-preview" aria-label="Animación de venta e impresión térmica">
+                        <div class="pos-sale-tabs"><span class="pos-sale-tab-active">Venta</span><span>Productos</span></div>
+                        <div class="pos-sale-row"><span class="pos-item-mark">▦</span><span><b>Playera básica</b><small>Talla M · 1 pieza</small></span><strong>$349</strong></div>
+                        <div class="pos-sale-row"><span class="pos-item-mark pos-item-mark-cyan">◇</span><span><b>Combo hamburguesa</b><small>Mesa 04 · 1 orden</small></span><strong>$185</strong></div>
+                        <div class="pos-sale-row"><span class="pos-item-mark pos-item-mark-violet">◫</span><span><b>Refresco</b><small>Mostrador · 2 piezas</small></span><strong>$70</strong></div>
+                        <div class="pos-sale-total"><span>Total de venta</span><strong>$604</strong></div>
+                        <div class="pos-ticket-status"><span class="pos-ticket-icon">▤</span><span><b>Ticket listo</b><small>Impresora Bluetooth conectada</small></span><i>✓</i></div>
                       </div>
                       <div class="mockup-footer">
                         <div class="mockup-btn">
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
-                            <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                            <path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v8H6z"></path>
                           </svg>
                         </div>
                         <div class="mockup-btn mockup-btn-primary" style="background: var(--accent-indigo);">
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" style="color: white;">
-                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect>
-                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h8.72a2 2 0 0 0 2-1.61L22 6H6"></path>
                           </svg>
                         </div>
                         <div class="mockup-btn">
@@ -1452,13 +1432,13 @@
               </div>
             </div>
 
-            <!-- Slide 2: POS Estudio -->
+            <!-- Slide 2: POST Estudio -->
             <div class="carousel-slide" id="slide-pos-estudio">
               <div class="product-card product-card--api glass-card">
                 <div class="easypos-info">
-                  <img class="product-icon-badge" src="pos-estudio/assets/icon-2048.png" alt="Icono de POS Estudio" width="64" height="64">
-                  <span class="product-eyebrow product-eyebrow--api"><span class="product-status-dot" aria-hidden="true"></span>Beta en evolución</span>
-                  <h3>POS Estudio</h3>
+                  <img class="product-icon-badge" src="pos-estudio/assets/icon-2048.png" alt="Icono de POST Estudio" width="64" height="64">
+                  <span class="product-eyebrow product-eyebrow--api"><span class="product-status-dot" aria-hidden="true"></span>Producto disponible</span>
+                  <h3>POST Estudio</h3>
                   <div class="easypos-tagline">Tu estación móvil para trabajar con APIs</div>
                   <p class="easypos-desc">Crea, prueba y documenta requests desde Android e iOS. Organiza colecciones, entornos y scripts; inspecciona respuestas y automatiza flujos sin depender de una computadora.</p>
 
@@ -1485,19 +1465,18 @@
 
                   <div class="product-actions">
                     <a href="/pos-estudio/" class="btn btn-primary">
-                      Ver landing
+                      Visitar Sitio
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path>
                       </svg>
                     </a>
-                    <a href="#contact" class="btn btn-secondary">Hablar del producto</a>
                   </div>
                 </div>
 
                 <div class="easypos-visual">
-                  <div class="mobile-mockup api-mockup" aria-label="Vista previa de POS Estudio">
+                  <div class="mobile-mockup api-mockup" aria-label="Vista previa de POST Estudio">
                     <div class="api-mockup-screen">
-                      <div class="api-mockup-topbar"><span class="api-product-mark">P</span><span>POS ESTUDIO</span><span class="api-online-dot" aria-label="Conectado"></span></div>
+                      <div class="api-mockup-topbar"><span class="api-product-mark">P</span><span>POST ESTUDIO</span><span class="api-online-dot" aria-label="Conectado"></span></div>
                       <div class="api-request-card"><span class="api-method">GET</span><span class="api-request-path">/collections</span><span class="api-request-code">200</span></div>
                       <div class="api-code-panel" aria-hidden="true"><span><i>const</i> response = <b>studio</b>.send();</span><span><i>await</i> response.preview();</span><span class="api-code-muted">// listo para explorar</span></div>
                       <div class="api-response-panel"><div><span>Response</span><b>200 OK</b></div><div class="api-response-lines"><span></span><span></span><span></span><span></span></div></div>
@@ -1575,7 +1554,7 @@
             </a>
 
             <!-- Email Link -->
-            <a href="mailto:israis007@gmail.com" class="contact-large-icon-btn" aria-label="Email"
+            <a href="mailto:soporte@irisoft.com.mx" class="contact-large-icon-btn" aria-label="Email"
               style="color: var(--accent-cyan); --accent-glow: rgba(186, 100%, 46%, 0.25);">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -1661,29 +1640,53 @@
   <!-- ==========================================================================
        Footer
        ========================================================================== -->
-  <footer class="main-footer">
+  <footer id="footer" class="main-footer">
+    <span class="footer-aura footer-aura--one" aria-hidden="true"></span>
+    <span class="footer-aura footer-aura--two" aria-hidden="true"></span>
     <div class="footer-container">
-      <div class="footer-logo">
-        <img src="resources/logo_dark_theme.png" alt="IRIsoft Logo" class="logo-img footer-logo-img">
+      <div class="footer-main-grid">
+        <div class="footer-brand-panel">
+          <a href="#hero" class="footer-logo" aria-label="Volver al inicio de IRIsoft">
+            <img src="resources/logo_dark_theme.png" alt="IRIsoft Logo" class="logo-img footer-logo-img">
+          </a>
+          <span class="footer-kicker">Software · Diseño · Consultoría TI</span>
+          <p>Construimos experiencias digitales claras, rápidas y listas para crecer contigo.</p>
+          <a class="footer-email" href="mailto:soporte@irisoft.com.mx">soporte@irisoft.com.mx <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="footer-column">
+          <span class="footer-heading">Explora</span>
+          <a href="#hero" class="footer-link">Inicio</a>
+          <a href="#quienes-somos" class="footer-link">Quiénes Somos</a>
+          <a href="#colaboraciones" class="footer-link">Colaboraciones</a>
+          <a href="marketing.html" class="footer-link">Diseño y Marketing</a>
+          <a href="#showcase" class="footer-link">Nuestras Apps</a>
+        </div>
+
+        <div class="footer-column">
+          <span class="footer-heading">Conecta</span>
+          <a href="https://wa.me/525659058943" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
+          <a href="https://www.facebook.com/irisoftdevelopment/" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
+          <a href="https://t.me/+525659058943" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram</a>
+          <a href="mailto:soporte@irisoft.com.mx" class="footer-link">Correo de soporte</a>
+        </div>
+
+        <div class="footer-availability">
+          <span class="footer-status"><i aria-hidden="true"></i>Disponible para nuevos proyectos</span>
+          <h3>¿Se te ocurrió algo? Lo aterrizamos y lo hacemos realidad.</h3>
+          <a href="#contact" class="footer-cta">Hablemos <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
-      <div class="footer-links">
-        <a href="#hero" class="footer-link">Inicio</a>
-        <a href="#quienes-somos" class="footer-link">Quiénes Somos</a>
-        <a href="#colaboraciones" class="footer-link">Colaboraciones</a>
-        <a href="marketing.html" class="footer-link">Diseño y Marketing</a>
-        <a href="proyectos.html" class="footer-link">Proyectos</a>
-        <a href="#showcase" class="footer-link">Nuestras Apps</a>
-      </div>
-
-      <div class="footer-copy">
-        &copy; 2026 IRIsoft. Todos los derechos reservados. Diseñado por IRIsoft & Gemini.
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2026 IRIsoft. Todos los derechos reservados.</span>
+        <span class="footer-tagline">Tecnología con Pasión.</span>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="app.js"></script>
+  <script src="app.js?v=orbit-deck-v2"></script>
 </body>
 
 </html>
