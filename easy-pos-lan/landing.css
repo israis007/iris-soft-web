@@ -49,4 +49,6 @@ html[data-theme="dark"] .hero-proof{color:#a9b6ce}html[data-theme="dark"] .signa
 .footer-cookie-btn{background:none;border:0;padding:0;font:inherit;font-size:.73rem;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .footer-cookie-btn:hover{color:var(--blue)}
 .footer-cookie-btn:focus-visible{outline:3px solid #85a5ff;outline-offset:3px;border-radius:4px}
+.feature-card a,.text-link,.footer-links a,.footer-cookie-btn{display:inline-flex;align-items:center;min-height:36px}
+@media(pointer:coarse){.feature-card a,.text-link,.footer-links a,.footer-cookie-btn{min-height:44px}.footer-links div{gap:2px}}
 

@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMobileMenu();
   initScrollReveal();
+  initColabCards();
   initCarousel();
   initFormValidation();
 });
@@ -146,6 +147,31 @@ function initScrollReveal() {
   );
 
   revealElements.forEach((element) => revealObserver.observe(element));
+}
+
+/* ==========================================================================
+   Touch & Keyboard Flip Support for Collaboration 3D Cards
+   ========================================================================== */
+function initColabCards() {
+  const cards = document.querySelectorAll('.colab-card');
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      card.classList.toggle('is-flipped');
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.closest('a, button')) return;
+        e.preventDefault();
+        card.classList.toggle('is-flipped');
+      } else if (e.key === 'Escape' && card.classList.contains('is-flipped')) {
+        card.classList.remove('is-flipped');
+      }
+    });
+  });
 }
 
 /* ==========================================================================

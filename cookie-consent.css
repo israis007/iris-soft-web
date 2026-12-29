@@ -273,13 +273,52 @@ html[data-theme="light"] dialog.irisoft-cookie-dialog {
 
 @media (max-width: 640px) {
   dialog.irisoft-cookie-dialog {
-    padding: 1.25rem;
+    padding: 1rem 1.1rem;
     inset: auto 0.5rem 0.5rem 0.5rem;
     width: calc(100vw - 1rem);
+    border-radius: 14px;
+    font-size: 0.85rem;
+  }
+
+  .cc-header {
+    margin-bottom: 0.45rem;
+  }
+
+  .cc-title {
+    font-size: 1rem;
+  }
+
+  .cc-desc {
+    font-size: 0.81rem;
+    line-height: 1.45;
+    margin-bottom: 0.7rem;
   }
 
   .cc-actions {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .cc-btn {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.82rem;
+    min-height: 44px;
+  }
+
+  .cc-actions > button:nth-child(2),
+  .cc-actions > button:nth-child(3) {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .cc-meta {
+    margin-top: 0.55rem;
+    font-size: 0.7rem;
+    gap: 0.25rem;
+  }
+
+  .cc-meta > span:last-child {
+    display: none;
   }
 }
 

@@ -24,4 +24,6 @@ html.js .reveal{transform:translateY(14px)}
 .site-footer .footer-cookie-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .site-footer .footer-cookie-btn:hover{color:var(--ink)}
 .sr-only:focus{position:fixed;top:12px;left:12px;width:auto;height:auto;margin:0;padding:10px 16px;overflow:visible;clip:auto;z-index:10001;background:var(--night-2);color:var(--ink);border:2px solid var(--blue);border-radius:10px;font-weight:700}
+.text-link,.site-footer a:not(.brand),.site-footer .footer-cookie-btn{display:inline-flex;align-items:center;min-height:36px}
+@media(pointer:coarse){.text-link,.site-footer a:not(.brand),.site-footer .footer-cookie-btn{min-height:44px}}
 

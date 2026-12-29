@@ -18,13 +18,14 @@
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
     min-height: 100vh;
     text-rendering: optimizeSpeed;
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   img, picture, svg, video {
@@ -926,7 +927,8 @@
   }
 
   .colab-card:hover .colab-card-inner,
-  .colab-card:focus-within .colab-card-inner {
+  .colab-card:focus-within .colab-card-inner,
+  .colab-card.is-flipped .colab-card-inner {
     transform: rotateY(180deg);
   }
 
@@ -956,7 +958,8 @@
   }
 
   .colab-card:hover .colab-card-front,
-  .colab-card:focus-within .colab-card-front {
+  .colab-card:focus-within .colab-card-front,
+  .colab-card.is-flipped .colab-card-front {
     border-color: rgba(255, 255, 255, 0.2);
   }
 
@@ -1091,20 +1094,37 @@
   }
 
   .colab-card:hover .colab-features li,
-  .colab-card:focus-within .colab-features li {
+  .colab-card:focus-within .colab-features li,
+  .colab-card.is-flipped .colab-features li {
     opacity: 1;
     transform: translateX(0);
   }
 
   /* Snappy staggered slide-in animation for each bullet item */
   .colab-card:hover .colab-features li:nth-child(1),
-  .colab-card:focus-within .colab-features li:nth-child(1) { transition-delay: 0.04s; }
+  .colab-card:focus-within .colab-features li:nth-child(1),
+  .colab-card.is-flipped .colab-features li:nth-child(1) { transition-delay: 0.04s; }
   .colab-card:hover .colab-features li:nth-child(2),
-  .colab-card:focus-within .colab-features li:nth-child(2) { transition-delay: 0.08s; }
+  .colab-card:focus-within .colab-features li:nth-child(2),
+  .colab-card.is-flipped .colab-features li:nth-child(2) { transition-delay: 0.08s; }
   .colab-card:hover .colab-features li:nth-child(3),
-  .colab-card:focus-within .colab-features li:nth-child(3) { transition-delay: 0.12s; }
+  .colab-card:focus-within .colab-features li:nth-child(3),
+  .colab-card.is-flipped .colab-features li:nth-child(3) { transition-delay: 0.12s; }
   .colab-card:hover .colab-features li:nth-child(4),
-  .colab-card:focus-within .colab-features li:nth-child(4) { transition-delay: 0.16s; }
+  .colab-card:focus-within .colab-features li:nth-child(4),
+  .colab-card.is-flipped .colab-features li:nth-child(4) { transition-delay: 0.16s; }
+
+  @media (hover: none) {
+    .colab-card-front::after {
+      content: 'Toca para ver detalles';
+      position: absolute;
+      bottom: 1.1rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+  }
 
   /* Micro-hover animation on list item itself */
   .colab-features li:hover {
@@ -1931,13 +1951,16 @@
   .footer-cookie-btn {
     font-size: 0.88rem;
     color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.25rem 0.45rem;
     transition: color 160ms ease;
   }
 
   .footer-cookie-btn {
     background: none;
     border: 0;
-    padding: 0.25rem 0.4rem;
     cursor: pointer;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1966,10 +1989,10 @@
   }
 
   .form-consent-checkbox {
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-    margin-top: 2px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    margin-top: 1px;
     accent-color: var(--accent-cyan);
     cursor: pointer;
   }
@@ -1978,6 +2001,8 @@
     color: var(--accent-cyan);
     text-decoration: underline;
     text-underline-offset: 3px;
+    display: inline-block;
+    padding: 0.2rem 0;
   }
 
   /* Native Feedback Dialog */
@@ -2212,23 +2237,40 @@
       display: flex;
     }
 
+    .nav-container {
+      padding: 0.85rem 1.25rem;
+    }
+
     .nav-menu {
       position: fixed;
       top: 0;
-      right: -100%;
-      width: 80%;
-      max-width: 320px;
-      height: 100vh;
-      background: hsl(var(--color-bg-h), var(--color-bg-s), 6%);
+      right: 0;
+      width: min(82vw, 320px);
+      height: 100dvh;
+      background: var(--bg-surface-opaque);
       border-left: 1px solid var(--border-color);
       flex-direction: column;
-      padding: 100px 2rem;
-      align-items: flex-start;
-      transition: var(--transition-smooth);
+      gap: 0.5rem;
+      padding: 96px 1.5rem 2rem;
+      align-items: stretch;
+      transform: translateX(105%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 220ms var(--ease-snappy), visibility 220ms;
+      overflow-y: auto;
     }
 
     .nav-menu.active {
-      right: 0;
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .nav-menu .nav-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.05rem;
     }
 
     .nav-menu.active ~ .menu-toggle span:nth-child(1) {
@@ -2244,7 +2286,77 @@
     }
 
     .nav-actions {
+      gap: 0.85rem;
+    }
+
+    .hero-section {
+      padding: 112px 1.25rem 3.5rem;
+      overflow-x: clip;
+    }
+
+    .hero-visual {
+      overflow: hidden;
+      padding: 1.25rem 0;
+      width: 100%;
+    }
+
+    .tech-orb {
+      width: min(230px, 64vw);
+      height: min(230px, 64vw);
+    }
+
+    .hero-buttons {
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-service-badge {
+      padding: 1.15rem 1.2rem;
       gap: 1rem;
+    }
+
+    .section-container {
+      padding: 68px 1.25rem;
+    }
+
+    .ai-banner {
+      padding: 2rem 1.25rem;
+    }
+
+    .arch-card {
+      flex-direction: column;
+      padding: 1.5rem 1.25rem;
+      gap: 1rem;
+    }
+
+    .colab-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form {
+      padding: 1.75rem 1.25rem;
+    }
+
+    .contact-icons-large-grid {
+      gap: 1rem;
+    }
+
+    .contact-large-icon-btn {
+      width: 68px;
+      height: 68px;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .footer-link,
+    .footer-cookie-btn,
+    .portfolio-back,
+    .portfolio-link,
+    .colab-card-back .verified-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
     }
   }
 }
@@ -2262,7 +2374,6 @@
     align-items: center;
     justify-content: center;
     background-image: radial-gradient(circle at 50% 30%, hsla(186, 100%, 46%, 0.08), transparent 50%), var(--gradient-dark-glow);
-    background-attachment: fixed;
     border-bottom: 1px solid var(--border-color);
     overflow: hidden;
   }
