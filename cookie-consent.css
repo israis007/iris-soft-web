@@ -1,0 +1,297 @@
+/* ==========================================================================
+   IRIsoft Cookie Consent Dialog - GDPR / ePrivacy / LSSI-CE / LFPDPPP / CCPA
+   Native <dialog> with @starting-style transitions and light/dark themes
+   ========================================================================== */
+
+dialog.irisoft-cookie-dialog {
+  --cc-bg: #0f1526;
+  --cc-surface: #161f38;
+  --cc-border: rgba(255, 255, 255, 0.14);
+  --cc-text: #f3f6ff;
+  --cc-muted: #b4bfd6;
+  --cc-accent: #00d4e8;
+  --cc-accent-ink: #07101f;
+  --cc-btn-bg: rgba(255, 255, 255, 0.08);
+  --cc-btn-border: rgba(255, 255, 255, 0.22);
+  --cc-btn-hover: rgba(255, 255, 255, 0.14);
+  --cc-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+
+  position: fixed;
+  inset: auto 1rem 1rem 1rem;
+  margin: auto auto 0 auto;
+  width: min(760px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem 1.75rem;
+  border-radius: 18px;
+  border: 1px solid var(--cc-border);
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  box-shadow: var(--cc-shadow);
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  z-index: 10050;
+
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+  transition-behavior: allow-discrete;
+}
+
+dialog.irisoft-cookie-dialog[open] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  dialog.irisoft-cookie-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+dialog.irisoft-cookie-dialog::backdrop {
+  background: rgba(6, 10, 20, 0.72);
+}
+
+:root.light-mode dialog.irisoft-cookie-dialog,
+html[data-theme="light"] dialog.irisoft-cookie-dialog {
+  --cc-bg: #ffffff;
+  --cc-surface: #f4f7fc;
+  --cc-border: rgba(16, 26, 48, 0.14);
+  --cc-text: #111b2e;
+  --cc-muted: #4c5a74;
+  --cc-accent: #1d5bd6;
+  --cc-accent-ink: #ffffff;
+  --cc-btn-bg: #eef2fa;
+  --cc-btn-border: rgba(16, 26, 48, 0.22);
+  --cc-btn-hover: #e1e8f5;
+  --cc-shadow: 0 22px 56px rgba(16, 26, 48, 0.22);
+}
+
+.cc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.cc-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--cc-text);
+}
+
+.cc-badge-gpc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(0, 212, 232, 0.14);
+  color: var(--cc-accent);
+  border: 1px solid rgba(0, 212, 232, 0.35);
+  margin-bottom: 0.65rem;
+}
+
+.cc-desc {
+  margin: 0 0 1rem 0;
+  color: var(--cc-muted);
+  font-size: 0.89rem;
+}
+
+.cc-desc a {
+  color: var(--cc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.cc-prefs {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.9rem 0 1.15rem 0;
+}
+
+.cc-prefs[hidden] {
+  display: none;
+}
+
+.cc-category {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+}
+
+.cc-category-info strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--cc-text);
+  margin-bottom: 0.15rem;
+}
+
+.cc-category-info span {
+  display: block;
+  font-size: 0.81rem;
+  color: var(--cc-muted);
+  line-height: 1.45;
+}
+
+.cc-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cc-muted);
+  white-space: nowrap;
+}
+
+.cc-switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--cc-btn-border);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+  flex-shrink: 0;
+}
+
+.cc-switch input::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.cc-switch input:checked {
+  background: var(--cc-accent);
+}
+
+.cc-switch input:checked::before {
+  transform: translateX(20px);
+}
+
+.cc-switch input:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.cc-switch input:focus-visible,
+.cc-btn:focus-visible,
+.cc-desc a:focus-visible {
+  outline: 3px solid var(--cc-accent);
+  outline-offset: 2px;
+}
+
+/* Equal visual prominence for Reject and Accept (GDPR / EDPB / LSSI-CE compliance) */
+.cc-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--cc-btn-border);
+  background: var(--cc-btn-bg);
+  color: var(--cc-text);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-btn:hover {
+  background: var(--cc-btn-hover);
+  transform: translateY(-1px);
+}
+
+.cc-btn-equal {
+  background: var(--cc-surface);
+  border: 1.5px solid var(--cc-accent);
+  color: var(--cc-text);
+}
+
+.cc-btn-equal:hover {
+  background: rgba(0, 212, 232, 0.12);
+}
+
+.cc-btn-primary {
+  background: var(--cc-accent);
+  border: 1.5px solid var(--cc-accent);
+  color: var(--cc-accent-ink);
+}
+
+.cc-btn-primary:hover {
+  filter: brightness(1.06);
+  background: var(--cc-accent);
+}
+
+.cc-meta {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--cc-muted);
+}
+
+@media (max-width: 640px) {
+  dialog.irisoft-cookie-dialog {
+    padding: 1.25rem;
+    inset: auto 0.5rem 0.5rem 0.5rem;
+    width: calc(100vw - 1rem);
+  }
+
+  .cc-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.irisoft-cookie-dialog,
+  .cc-switch input,
+  .cc-switch input::before,
+  .cc-btn {
+    transition: none;
+  }
+
+  .cc-btn:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,11 @@
+/* TEAM */
+Founder & Lead Engineer: Israel Ramírez Islas
+Brand: IRIsoft
+Site: https://irisoft.com.mx/
+Contact: soporte@irisoft.com.mx
+Location: Mexico
+
+/* STANDARDS */
+HTML5, CSS3 Cascade Layers, ES2023
+WCAG 2.2 AA, W3C Web App Manifest, RFC 9116 security.txt
+LFPDPPP, GDPR / RGPD, ePrivacy, LSSI-CE, CCPA/CPRA, Global Privacy Control

@@ -11,6 +11,7 @@
   <meta name="author" content="IRIsoft / Israel Ramírez Islas">
 
   <!-- Open Graph / Social Media -->
+  <meta property="og:locale" content="es_MX">
   <meta property="og:type" content="website">
   <meta property="og:title" content="IRIsoft | Desarrollo Móvil, Web, Diseño & Staffing Corporativo">
   <meta property="og:description"
@@ -18,25 +19,80 @@
   <meta property="og:image" content="https://irisoft.com.mx/resources/new_logo_dark.png">
   <meta property="og:url" content="https://irisoft.com.mx/">
   <meta property="og:site_name" content="IRIsoft">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IRIsoft | Desarrollo Móvil, Web, Diseño & Staffing Corporativo">
+  <meta name="twitter:description"
+    content="Soluciones de desarrollo de software, Easy POS LAN y POS Estudio, consultoría y marketing digital potenciado por IA.">
   <meta name="twitter:image" content="https://irisoft.com.mx/resources/new_logo_dark.png">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://irisoft.com.mx/">
+
+  <!-- Favicons & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Preconnected Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 
   <title>IRIsoft | Desarrollo de Apps, Web, Creative Studio & Staffing</title>
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cookie-consent.css">
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://irisoft.com.mx/#organization",
+          "name": "IRIsoft",
+          "url": "https://irisoft.com.mx/",
+          "logo": "https://irisoft.com.mx/resources/icons/icon-512.png",
+          "email": "soporte@irisoft.com.mx",
+          "founder": {
+            "@type": "Person",
+            "name": "Israel Ramírez Islas"
+          },
+          "sameAs": [
+            "https://www.facebook.com/irisoftdevelopment/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://irisoft.com.mx/#website",
+          "url": "https://irisoft.com.mx/",
+          "name": "IRIsoft",
+          "inLanguage": "es-MX",
+          "publisher": {
+            "@id": "https://irisoft.com.mx/#organization"
+          }
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
   <!-- ==========================================================================
        Navigation Header
        ========================================================================== -->
   <header class="main-header" id="header">
     <div class="nav-container">
-      <a href="#hero" class="logo" id="logo-anchor">
-        <img src="resources/logo_dark_theme.png" alt="IRIsoft Logo" class="logo-img">
+      <a href="#hero" class="logo" id="logo-anchor" aria-label="IRIsoft inicio">
+        <img src="resources/logo_dark_theme.webp" alt="IRIsoft" class="logo-img" width="78" height="38" fetchpriority="high" decoding="async">
       </a>
 
       <nav class="nav-menu" id="nav-menu" aria-label="Menú principal">
@@ -51,10 +107,10 @@
 
       <div class="nav-actions">
         <!-- Theme Toggle Button -->
-        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema visual" title="Cambiar tema">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema visual" aria-pressed="false" title="Cambiar tema">
           <!-- Light Mode Icon (Sun) -->
           <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
             <circle cx="12" cy="12" r="4"></circle>
             <path
               d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
@@ -62,12 +118,12 @@
           </svg>
           <!-- Dark Mode Icon (Moon) -->
           <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
 
-        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu"
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu"
           aria-label="Abrir menú de navegación">
           <span></span>
           <span></span>
@@ -77,7 +133,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- ==========================================================================
          Hero / Inicio Section
          ========================================================================== -->
@@ -444,10 +500,10 @@
       <!-- 3D Flip Cards Grid for Collaborations -->
       <div class="colab-grid">
         <!-- Card 1: Quetzalcóatl Sistemas -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
-              <img src="resources/logos/quetzalcoatl.webp" alt="Logo Quetzalcóatl Sistemas" class="company-logo">
+              <img src="resources/logos/quetzalcoatl.webp" alt="Logo Quetzalcóatl Sistemas" class="company-logo" width="140" height="69" loading="lazy" decoding="async">
               <h3 class="company-name">Quetzalcóatl Sistemas</h3>
             </div>
             <div class="colab-card-back">
@@ -476,13 +532,13 @@
         </div>
 
         <!-- Card 2: Legalario -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/legalario.webp" alt="Logo Legalario" class="company-logo multibrand">
+                <img src="resources/logos/legalario.webp" alt="Logo Legalario" class="company-logo multibrand" width="180" height="50" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/cibanco.webp" alt="Logo CIBanco" class="company-logo multibrand">
+                <img src="resources/logos/cibanco.webp" alt="Logo CIBanco" class="company-logo multibrand" width="180" height="58" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Legalario (CiBanco)</h3>
             </div>
@@ -523,10 +579,10 @@
         </div>
 
         <!-- Card 3: Softtek -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
-              <img src="resources/logos/softtek.webp" alt="Logo Softtek" class="company-logo">
+              <img src="resources/logos/softtek.webp" alt="Logo Softtek" class="company-logo" width="140" height="70" loading="lazy" decoding="async">
               <h3 class="company-name">Softtek</h3>
             </div>
             <div class="colab-card-back">
@@ -554,13 +610,13 @@
         </div>
 
         <!-- Card 4: Qualtop -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/qualtop.webp" alt="Logo Qualtop" class="company-logo multibrand">
+                <img src="resources/logos/qualtop.webp" alt="Logo Qualtop" class="company-logo multibrand" width="180" height="46" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/gentera.webp" alt="Logo Gentera" class="company-logo multibrand">
+                <img src="resources/logos/gentera.webp" alt="Logo Gentera" class="company-logo multibrand" width="180" height="42" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Qualtop (Gentera / Compartamos Banco)</h3>
             </div>
@@ -598,13 +654,13 @@
           </div>
         </div>
         <!-- Card 5: Gapsi (Liverpool / Suburbia) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/gapsi.webp" alt="Logo Gapsi" class="company-logo multibrand">
+                <img src="resources/logos/gapsi.webp" alt="Logo Gapsi" class="company-logo multibrand" width="110" height="60" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/liverpool.webp" alt="Logo Liverpool" class="company-logo multibrand">
+                <img src="resources/logos/liverpool.webp" alt="Logo Liverpool" class="company-logo multibrand" width="180" height="42" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Gapsi (Liverpool / Suburbia)</h3>
             </div>
@@ -645,10 +701,10 @@
         </div>
 
         <!-- Card 6: Spinfood -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
-              <img src="resources/logos/spinfood.webp" alt="Logo Spinfood" class="company-logo">
+              <img src="resources/logos/spinfood.webp" alt="Logo Spinfood" class="company-logo" width="140" height="61" loading="lazy" decoding="async">
               <h3 class="company-name">Spinfood</h3>
             </div>
             <div class="colab-card-back">
@@ -676,13 +732,13 @@
         </div>
 
         <!-- Card 7: Consiss (Oxxo) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/consiss.webp" alt="Logo Consiss" class="company-logo multibrand">
+                <img src="resources/logos/consiss.webp" alt="Logo Consiss" class="company-logo multibrand" width="180" height="42" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/oxxo.webp" alt="Logo Oxxo" class="company-logo multibrand">
+                <img src="resources/logos/oxxo.webp" alt="Logo Oxxo" class="company-logo multibrand" width="118" height="60" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Consiss (Oxxo)</h3>
             </div>
@@ -722,13 +778,13 @@
         </div>
 
         <!-- Card 8: AgileThought (Santander) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/agilethought.webp" alt="Logo AgileThought" class="company-logo multibrand">
+                <img src="resources/logos/agilethought.webp" alt="Logo AgileThought" class="company-logo multibrand" width="180" height="40" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/santander.webp" alt="Logo Santander" class="company-logo multibrand">
+                <img src="resources/logos/santander.webp" alt="Logo Santander" class="company-logo multibrand" width="180" height="32" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">AgileThought (Santander)</h3>
             </div>
@@ -768,13 +824,13 @@
         </div>
 
         <!-- Card 9: MTP (baz superapp) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/mtp.webp" alt="Logo MTP" class="company-logo multibrand">
+                <img src="resources/logos/mtp.webp" alt="Logo MTP" class="company-logo multibrand" width="180" height="54" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/baz.webp" alt="Logo baz" class="company-logo multibrand">
+                <img src="resources/logos/baz.webp" alt="Logo baz" class="company-logo multibrand" width="60" height="60" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">MTP (baz superapp)</h3>
             </div>
@@ -812,13 +868,13 @@
         </div>
 
         <!-- Card 10: Satoritech (Italika) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/satoritech.webp" alt="Logo Satoritech" class="company-logo multibrand">
+                <img src="resources/logos/satoritech.webp" alt="Logo Satoritech" class="company-logo multibrand" width="180" height="56" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/italika.webp" alt="Logo Italika" class="company-logo multibrand">
+                <img src="resources/logos/italika.webp" alt="Logo Italika" class="company-logo multibrand" width="180" height="39" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Satoritech (Italika)</h3>
             </div>
@@ -856,13 +912,13 @@
         </div>
 
         <!-- Card 11: IDS (Citibanamex) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/ids.webp" alt="Logo IDS" class="company-logo multibrand">
+                <img src="resources/logos/ids.webp" alt="Logo IDS" class="company-logo multibrand" width="153" height="60" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/citibanamex.webp" alt="Logo Citibanamex" class="company-logo multibrand">
+                <img src="resources/logos/citibanamex.webp" alt="Logo Citibanamex" class="company-logo multibrand" width="180" height="35" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">IDS (Citibanamex)</h3>
             </div>
@@ -900,13 +956,13 @@
         </div>
 
         <!-- Card 12: Factumex (Zeuz) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/factumex.webp" alt="Logo Factumex" class="company-logo multibrand">
+                <img src="resources/logos/factumex.webp" alt="Logo Factumex" class="company-logo multibrand" width="180" height="35" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/zeuz.webp" alt="Logo Zeuz" class="company-logo multibrand">
+                <img src="resources/logos/zeuz.webp" alt="Logo Zeuz" class="company-logo multibrand" width="154" height="60" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Factumex (Zeuz)</h3>
             </div>
@@ -944,13 +1000,13 @@
         </div>
 
         <!-- Card 13: Tecnoalfa (ConsuBanco) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/tecnoalfa.webp" alt="Logo Tecnoalfa" class="company-logo multibrand">
+                <img src="resources/logos/tecnoalfa.webp" alt="Logo Tecnoalfa" class="company-logo multibrand" width="180" height="46" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/consubanco.webp" alt="Logo ConsuBanco" class="company-logo multibrand">
+                <img src="resources/logos/consubanco.webp" alt="Logo ConsuBanco" class="company-logo multibrand" width="78" height="60" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Tecnoalfa (ConsuBanco)</h3>
             </div>
@@ -988,10 +1044,10 @@
         </div>
 
         <!-- Card 14: Axity -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
-              <img src="resources/logos/axity.webp" alt="Logo Axity" class="company-logo">
+              <img src="resources/logos/axity.webp" alt="Logo Axity" class="company-logo" width="140" height="51" loading="lazy" decoding="async">
               <h3 class="company-name">Axity</h3>
             </div>
             <div class="colab-card-back">
@@ -1017,13 +1073,13 @@
         </div>
 
         <!-- Card 15: MC1 (PepsiCo) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/mc1.webp" alt="Logo MC1" class="company-logo multibrand">
+                <img src="resources/logos/mc1.webp" alt="Logo MC1" class="company-logo multibrand" width="166" height="60" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/pepsico.webp" alt="Logo PepsiCo" class="company-logo multibrand">
+                <img src="resources/logos/pepsico.webp" alt="Logo PepsiCo" class="company-logo multibrand" width="180" height="42" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">MC1 (PepsiCo)</h3>
             </div>
@@ -1061,14 +1117,14 @@
         </div>
 
         <!-- Card 16: Ikusmen (Fundación Dondé) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/ikusmen.webp" alt="Logo Ikusmen" class="company-logo multibrand">
+                <img src="resources/logos/ikusmen.webp" alt="Logo Ikusmen" class="company-logo multibrand" width="180" height="43" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
                 <img src="resources/logos/fundacion_donde.webp" alt="Logo Fundación Dondé"
-                  class="company-logo multibrand">
+                  class="company-logo multibrand" width="147" height="60" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Ikusmen (Fundación Dondé)</h3>
             </div>
@@ -1107,13 +1163,13 @@
         </div>
 
         <!-- Card 17: TeamBits (FlashMobile / RedDog) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/teambits.webp" alt="Logo TeamBits" class="company-logo multibrand">
+                <img src="resources/logos/teambits.webp" alt="Logo TeamBits" class="company-logo multibrand" width="180" height="52" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/flashmobile.webp" alt="Logo Flash Mobile" class="company-logo multibrand">
+                <img src="resources/logos/flashmobile.webp" alt="Logo Flash Mobile" class="company-logo multibrand" width="104" height="60" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">TeamBits (FlashMobile / RedDog)</h3>
             </div>
@@ -1151,10 +1207,10 @@
         </div>
 
         <!-- Card 18: Everis (NTT DATA) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
-              <img src="resources/logos/everis.webp" alt="Logo Everis" class="company-logo">
+              <img src="resources/logos/everis.webp" alt="Logo Everis" class="company-logo" width="140" height="69" loading="lazy" decoding="async">
               <h3 class="company-name">Everis (NTT DATA)</h3>
             </div>
             <div class="colab-card-back">
@@ -1180,13 +1236,13 @@
         </div>
 
         <!-- Card 19: Globalhits (Telcel) -->
-        <div class="colab-card">
+        <div class="colab-card" tabindex="0">
           <div class="colab-card-inner">
             <div class="colab-card-front">
               <div class="company-logos-container">
-                <img src="resources/logos/globalhits.webp" alt="Logo Globalhits" class="company-logo multibrand">
+                <img src="resources/logos/globalhits.webp" alt="Logo Globalhits" class="company-logo multibrand" width="180" height="38" loading="lazy" decoding="async">
                 <p class="logo-separator-text">colaborando con</p>
-                <img src="resources/logos/telcel.webp" alt="Logo Telcel" class="company-logo multibrand">
+                <img src="resources/logos/telcel.webp" alt="Logo Telcel" class="company-logo multibrand" width="180" height="51" loading="lazy" decoding="async">
               </div>
               <h3 class="company-name">Globalhits (Telcel)</h3>
             </div>
@@ -1361,7 +1417,7 @@
             <div class="carousel-slide" id="slide-easypos">
               <div class="product-card product-card--easypos glass-card">
                 <div class="easypos-info">
-                  <img class="product-icon-badge" src="easy-pos-lan/assets/icon-2048.png" alt="Icono de Easy POS LAN" width="64" height="64">
+                  <img class="product-icon-badge" src="easy-pos-lan/assets/icon-128.webp" alt="Icono de Easy POS LAN" width="64" height="64" loading="lazy" decoding="async">
                   <span class="product-eyebrow"><span class="product-status-dot" aria-hidden="true"></span>Producto disponible</span>
                   <h3>Easy POS LAN</h3>
                   <div class="easypos-tagline">Sistema de Punto de Venta Local en Red</div>
@@ -1456,7 +1512,7 @@
             <div class="carousel-slide" id="slide-pos-estudio">
               <div class="product-card product-card--api glass-card">
                 <div class="easypos-info">
-                  <img class="product-icon-badge" src="pos-estudio/assets/icon-2048.png" alt="Icono de POS Estudio" width="64" height="64">
+                  <img class="product-icon-badge" src="pos-estudio/assets/icon-128.webp" alt="Icono de POS Estudio" width="64" height="64" loading="lazy" decoding="async">
                   <span class="product-eyebrow product-eyebrow--api"><span class="product-status-dot" aria-hidden="true"></span>Beta en evolución</span>
                   <h3>POS Estudio</h3>
                   <div class="easypos-tagline">Tu estación móvil para trabajar con APIs</div>
@@ -1576,9 +1632,9 @@
 
             <!-- Email Link -->
             <a href="mailto:israis007@gmail.com" class="contact-large-icon-btn" aria-label="Email"
-              style="color: var(--accent-cyan); --accent-glow: rgba(186, 100%, 46%, 0.25);">
+              style="color: var(--accent-cyan); --accent-glow: hsla(186, 100%, 46%, 0.25);">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m4 4 7.07 7.07a1.35 1.35 0 0 0 1.86 0L20 4"></path>
                 <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"></rect>
               </svg>
@@ -1589,7 +1645,7 @@
               class="contact-large-icon-btn" aria-label="Telegram"
               style="color: #0088cc; --accent-glow: rgba(0, 136, 204, 0.25);">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
@@ -1600,16 +1656,16 @@
               class="contact-large-icon-btn" aria-label="Facebook"
               style="color: #1877f2; --accent-glow: rgba(24, 119, 242, 0.25);">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
               </svg>
             </a>
 
             <!-- Instagram (Icono solo) -->
-            <a href="#" class="contact-large-icon-btn" aria-label="Instagram"
+            <a href="#contact" class="contact-large-icon-btn" aria-label="Instagram"
               style="color: #e1306c; --accent-glow: rgba(225, 48, 108, 0.25);">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -1617,10 +1673,10 @@
             </a>
 
             <!-- TikTok (Icono solo) -->
-            <a href="#" class="contact-large-icon-btn" aria-label="TikTok"
+            <a href="#contact" class="contact-large-icon-btn" aria-label="TikTok"
               style="color: #ff0050; --accent-glow: rgba(255, 0, 80, 0.25);">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
               </svg>
             </a>
@@ -1629,21 +1685,21 @@
 
         <form class="contact-form glass-card" id="project-form" novalidate>
           <!-- Honeypot field to prevent spam bots -->
-          <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">
+          <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-group">
             <label for="name" class="form-label">Nombre Completo</label>
-            <input type="text" id="name" name="Nombre" class="form-input" required minlength="3"
+            <input type="text" id="name" name="Nombre" class="form-input" autocomplete="name" required minlength="3"
               placeholder="Escribe tu nombre completo">
           </div>
 
           <div class="form-group">
             <label for="email" class="form-label">Correo Corporativo</label>
-            <input type="email" id="email" name="Email" class="form-input" required placeholder="correo@tuempresa.com">
+            <input type="email" id="email" name="Email" class="form-input" autocomplete="email" inputmode="email" required placeholder="correo@tuempresa.com">
           </div>
 
           <div class="form-group">
             <label for="phone" class="form-label">Número de Teléfono</label>
-            <input type="tel" id="phone" name="Teléfono" class="form-input" required placeholder="Escribe tu número de teléfono">
+            <input type="tel" id="phone" name="Teléfono" class="form-input" autocomplete="tel" inputmode="tel" required placeholder="Escribe tu número de teléfono">
           </div>
 
           <div class="form-group">
@@ -1651,6 +1707,11 @@
             <textarea id="message" name="Mensaje" class="form-input" required minlength="10"
               placeholder="¿Qué solución necesitas? ¿Desarrollo desde cero, corregir bugs, vacantes de staffing...?"></textarea>
           </div>
+
+          <label class="form-consent" for="privacy-consent">
+            <input type="checkbox" id="privacy-consent" name="privacy_consent" class="form-consent-checkbox" required>
+            <span>He leído y acepto el <a href="legal/privacidad.html">Aviso de Privacidad</a> para el tratamiento de mis datos de contacto.</span>
+          </label>
 
           <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Consulta</button>
         </form>
@@ -1664,7 +1725,7 @@
   <footer class="main-footer">
     <div class="footer-container">
       <div class="footer-logo">
-        <img src="resources/logo_dark_theme.png" alt="IRIsoft Logo" class="logo-img footer-logo-img">
+        <img src="resources/logo_dark_theme.webp" alt="IRIsoft Logo" class="logo-img footer-logo-img" width="70" height="34" loading="lazy" decoding="async">
       </div>
 
       <div class="footer-links">
@@ -1676,14 +1737,24 @@
         <a href="#showcase" class="footer-link">Nuestras Apps</a>
       </div>
 
+      <div class="footer-legal-links" aria-label="Enlaces legales y cumplimiento">
+        <a href="legal/aviso-legal.html" class="footer-link">Aviso Legal</a>
+        <a href="legal/privacidad.html" class="footer-link">Aviso de Privacidad</a>
+        <a href="legal/cookies.html" class="footer-link">Política de Cookies</a>
+        <a href="legal/terminos.html" class="footer-link">Términos de Uso</a>
+        <a href="legal/accesibilidad.html" class="footer-link">Accesibilidad</a>
+        <button type="button" class="footer-cookie-btn" data-open-cookie-settings>Configurar cookies</button>
+      </div>
+
       <div class="footer-copy">
-        &copy; 2026 IRIsoft. Todos los derechos reservados. Diseñado por IRIsoft & Gemini.
+        &copy; 2026 IRIsoft. Todos los derechos reservados. Diseñado por IRIsoft &amp; Gemini.
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
+  <script src="cookie-consent.js" defer></script>
 </body>
 
 </html>

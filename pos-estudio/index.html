@@ -31,10 +31,13 @@
     />
     <meta name="twitter:url" content="https://irisoft.com.mx/pos-estudio/" />
     <meta name="twitter:image" content="https://irisoft.com.mx/pos-estudio/assets/icon-2048.png" />
-    <link rel="icon" type="image/png" href="./assets/icon-2048.png" />
-    <link rel="apple-touch-icon" href="./assets/icon-2048.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
     <title>POS Estudio · APIs sin escritorio</title>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="../cookie-consent.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -57,7 +60,7 @@
     <a class="sr-only" href="#main-content">Saltar al contenido principal</a>
     <header class="site-header" data-header>
       <a class="brand" href="#top" aria-label="POS Estudio inicio">
-        <img class="brand-mark brand-mark-image" src="./assets/icon-2048.png" alt="" aria-hidden="true" />
+        <img class="brand-mark brand-mark-image" src="./assets/icon-128.webp" alt="" width="30" height="30" decoding="async" aria-hidden="true" />
         <span>POS <strong>Estudio</strong></span>
       </a>
       <nav class="desktop-nav" aria-label="Navegación principal">
@@ -156,7 +159,20 @@
       </section>
     </main>
 
-    <footer class="site-footer section-shell"><a class="brand" href="#top"><img class="brand-mark small brand-mark-image" src="./assets/icon-2048.png" alt="" aria-hidden="true" /><span>POS <strong>Estudio</strong></span></a><p>API workbench móvil · <span data-year></span></p><a href="#top">Volver arriba <span aria-hidden="true">↑</span></a></footer>
+    <footer class="site-footer section-shell">
+      <a class="brand" href="#top"><img class="brand-mark small brand-mark-image" src="./assets/icon-128.webp" alt="" width="24" height="24" loading="lazy" decoding="async" aria-hidden="true" /><span>POS <strong>Estudio</strong></span></a>
+      <nav class="footer-legal" aria-label="Enlaces legales">
+        <a href="/legal/aviso-legal.html">Aviso Legal</a>
+        <a href="/legal/privacidad.html">Privacidad</a>
+        <a href="/legal/cookies.html">Cookies</a>
+        <a href="/legal/terminos.html">Términos</a>
+        <a href="/legal/accesibilidad.html">Accesibilidad</a>
+        <button type="button" class="footer-cookie-btn" data-open-cookie-settings>Configurar cookies</button>
+      </nav>
+      <p>API workbench móvil · <span data-year></span></p>
+      <a href="#top">Volver arriba <span aria-hidden="true">↑</span></a>
+    </footer>
     <script src="./script.js" defer></script>
+    <script src="../cookie-consent.js" defer></script>
   </body>
 </html>

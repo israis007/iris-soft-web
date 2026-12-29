@@ -4,38 +4,77 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Proyectos, productos y colaboraciones de IRIsoft: aplicaciones móviles, plataformas web y soluciones digitales.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:locale" content="es_MX">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IRIsoft">
   <meta property="og:title" content="Proyectos | IRIsoft">
   <meta property="og:description" content="Una selección de productos y colaboraciones construidas por IRIsoft.">
   <meta property="og:image" content="https://irisoft.com.mx/resources/new_logo_dark.png">
   <meta property="og:url" content="https://irisoft.com.mx/proyectos.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://irisoft.com.mx/resources/new_logo_dark.png">
   <link rel="canonical" href="https://irisoft.com.mx/proyectos.html">
+
+  <!-- Favicons & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Preconnected Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cookie-consent.css">
   <title>Proyectos | IRIsoft</title>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Proyectos y productos de IRIsoft",
+      "url": "https://irisoft.com.mx/proyectos.html",
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@type": "Organization",
+        "name": "IRIsoft",
+        "url": "https://irisoft.com.mx/"
+      }
+    }
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
   <header class="main-header" id="header">
     <div class="nav-container">
       <a href="index.html#hero" class="logo" aria-label="IRIsoft inicio">
-        <img src="resources/logo_dark_theme.png" alt="IRIsoft" class="logo-img">
+        <img src="resources/logo_dark_theme.webp" alt="IRIsoft" class="logo-img" width="78" height="38" fetchpriority="high" decoding="async">
       </a>
-      <nav class="nav-menu" aria-label="Menú principal">
+      <nav class="nav-menu" id="nav-menu" aria-label="Menú principal">
         <a href="index.html#hero" class="nav-link">Inicio</a>
         <a href="index.html#quienes-somos" class="nav-link">Quiénes somos</a>
         <a href="marketing.html" class="nav-link">Diseño y Marketing</a>
         <a href="proyectos.html" class="nav-link" aria-current="page">Proyectos</a>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema visual" title="Cambiar tema">
-          <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema visual" aria-pressed="false" title="Cambiar tema">
+          <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display: none;"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
           <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
         </button>
-        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="section-container portfolio-hero">
       <span class="portfolio-kicker"><span aria-hidden="true">✦</span> Trabajo que se puede tocar</span>
       <h1>Productos y proyectos con propósito.</h1>
@@ -50,11 +89,11 @@
       </div>
       <div class="portfolio-grid">
         <article class="portfolio-card glass-card">
-          <div><img class="portfolio-logo" src="easy-pos-lan/assets/icon-2048.png" alt="Easy POS LAN"><h2>Easy POS LAN</h2><p>Operación de punto de venta local-first para negocios que necesitan vender aunque el internet falle.</p><div class="portfolio-meta"><span>Flutter</span><span>Offline-first</span><span>LAN</span></div></div>
+          <div><img class="portfolio-logo" src="easy-pos-lan/assets/icon-128.webp" alt="Easy POS LAN" width="64" height="64" decoding="async"><h3>Easy POS LAN</h3><p>Operación de punto de venta local-first para negocios que necesitan vender aunque el internet falle.</p><div class="portfolio-meta"><span>Flutter</span><span>Offline-first</span><span>LAN</span></div></div>
           <a class="portfolio-link" href="easy-pos-lan/">Conocer Easy POS LAN →</a>
         </article>
         <article class="portfolio-card glass-card">
-          <div><img class="portfolio-logo" src="pos-estudio/assets/icon-2048.png" alt="POS Estudio"><h2>POS Estudio</h2><p>Estudio móvil para crear, probar y documentar APIs desde Android e iOS, sin depender de una computadora.</p><div class="portfolio-meta"><span>Android</span><span>iOS</span><span>API workbench</span></div></div>
+          <div><img class="portfolio-logo" src="pos-estudio/assets/icon-128.webp" alt="POS Estudio" width="64" height="64" decoding="async"><h3>POS Estudio</h3><p>Estudio móvil para crear, probar y documentar APIs desde Android e iOS, sin depender de una computadora.</p><div class="portfolio-meta"><span>Android</span><span>iOS</span><span>API workbench</span></div></div>
           <a class="portfolio-link" href="pos-estudio/">Conocer POS Estudio →</a>
         </article>
       </div>
@@ -66,14 +105,36 @@
         <p class="section-subtitle">Productos y equipos donde ayudamos a convertir problemas complejos en entregables confiables.</p>
       </div>
       <div class="portfolio-grid">
-        <article class="portfolio-card glass-card"><img class="portfolio-logo" src="resources/logos/quetzalcoatl.webp" alt="Quetzalcóatl Sistemas"><div><h2>Quetzalcóatl Sistemas</h2><p>Apps y servicios conectados para operaciones que necesitan claridad, seguridad y continuidad.</p><div class="portfolio-meta"><span>Apps móviles</span><span>APIs</span></div></div></article>
-        <article class="portfolio-card glass-card"><img class="portfolio-logo" src="resources/logos/legalario.webp" alt="Legalario"><div><h2>Legalario</h2><p>Flujos digitales y productos web para hacer más sencilla la operación de servicios profesionales.</p><div class="portfolio-meta"><span>Producto digital</span><span>Web</span></div></div></article>
-        <article class="portfolio-card glass-card"><img class="portfolio-logo" src="resources/logos/italika.webp" alt="Italika"><div><h2>Italika</h2><p>Modernización de servicios y experiencias móviles para equipos con operación a escala.</p><div class="portfolio-meta"><span>Android</span><span>Integraciones</span></div></div></article>
+        <article class="portfolio-card glass-card"><img class="portfolio-logo" src="resources/logos/quetzalcoatl.webp" alt="Quetzalcóatl Sistemas" width="128" height="63" loading="lazy" decoding="async"><div><h3>Quetzalcóatl Sistemas</h3><p>Apps y servicios conectados para operaciones que necesitan claridad, seguridad y continuidad.</p><div class="portfolio-meta"><span>Apps móviles</span><span>APIs</span></div></div></article>
+        <article class="portfolio-card glass-card"><img class="portfolio-logo" src="resources/logos/legalario.webp" alt="Legalario" width="120" height="33" loading="lazy" decoding="async"><div><h3>Legalario</h3><p>Flujos digitales y productos web para hacer más sencilla la operación de servicios profesionales.</p><div class="portfolio-meta"><span>Producto digital</span><span>Web</span></div></div></article>
+        <article class="portfolio-card glass-card"><img class="portfolio-logo" src="resources/logos/italika.webp" alt="Italika" width="140" height="30" loading="lazy" decoding="async"><div><h3>Italika</h3><p>Modernización de servicios y experiencias móviles para equipos con operación a escala.</p><div class="portfolio-meta"><span>Android</span><span>Integraciones</span></div></div></article>
       </div>
     </section>
   </main>
 
-  <footer class="main-footer"><div class="footer-container"><div class="footer-logo"><img src="resources/logo_dark_theme.png" alt="IRIsoft" class="logo-img footer-logo-img"></div><div class="footer-links"><a href="index.html" class="footer-link">Inicio</a><a href="marketing.html" class="footer-link">Diseño y Marketing</a><a href="proyectos.html" class="footer-link">Proyectos</a></div><div class="footer-copy">© 2026 IRIsoft. Todos los derechos reservados.</div></div></footer>
-  <script src="app.js"></script>
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="resources/logo_dark_theme.webp" alt="IRIsoft" class="logo-img footer-logo-img" width="70" height="34" loading="lazy" decoding="async">
+      </div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Inicio</a>
+        <a href="marketing.html" class="footer-link">Diseño y Marketing</a>
+        <a href="proyectos.html" class="footer-link">Proyectos</a>
+      </div>
+      <div class="footer-legal-links" aria-label="Enlaces legales">
+        <a href="legal/aviso-legal.html" class="footer-link">Aviso Legal</a>
+        <a href="legal/privacidad.html" class="footer-link">Aviso de Privacidad</a>
+        <a href="legal/cookies.html" class="footer-link">Política de Cookies</a>
+        <a href="legal/terminos.html" class="footer-link">Términos de Uso</a>
+        <a href="legal/accesibilidad.html" class="footer-link">Accesibilidad</a>
+        <button type="button" class="footer-cookie-btn" data-open-cookie-settings>Configurar cookies</button>
+      </div>
+      <div class="footer-copy">© 2026 IRIsoft. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script src="cookie-consent.js" defer></script>
 </body>
 </html>

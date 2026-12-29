@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IRIS SOFT - Interactive Client-Side Engine
+   IRIS SOFT - Interactive Client-Side Engine (Optimized & Accessible)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,47 +15,65 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================================== */
 function initTheme() {
   const themeToggle = document.getElementById('theme-toggle');
-  const sunIcon = themeToggle.querySelector('.sun-icon');
-  const moonIcon = themeToggle.querySelector('.moon-icon');
-  
-  // Read theme from localStorage or default to system dark preference
-  const savedTheme = localStorage.getItem('theme');
-  const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  
-  if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
-    enableLightMode();
-  } else {
-    enableDarkMode();
-  }
+  const sunIcon = themeToggle?.querySelector('.sun-icon');
+  const moonIcon = themeToggle?.querySelector('.moon-icon');
 
-  themeToggle.addEventListener('click', () => {
-    const isLightMode = document.documentElement.classList.contains('light-mode');
-    if (isLightMode) {
-      enableDarkMode();
-    } else {
-      enableLightMode();
+  const safeStorage = (() => {
+    try {
+      return window.localStorage;
+    } catch {
+      return null;
     }
+  })();
+
+  const savedTheme = safeStorage?.getItem('theme') ?? null;
+  const systemPrefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches;
+
+  function resolveLogoPath(theme) {
+    const isSubdir = window.location.pathname.includes('/legal/');
+    const prefix = isSubdir ? '../' : '';
+    return theme === 'light'
+      ? `${prefix}resources/logo_light_theme.webp`
+      : `${prefix}resources/logo_dark_theme.webp`;
+  }
+
+  function applyTheme(theme, persist = false) {
+    const isLight = theme === 'light';
+    document.documentElement.classList.toggle('light-mode', isLight);
+    document.documentElement.dataset.theme = theme;
+    if (persist) {
+      try {
+        safeStorage?.setItem('theme', theme);
+      } catch {
+        // Storage unavailable in restricted browsing contexts.
+      }
+    }
+    if (sunIcon && moonIcon) {
+      sunIcon.style.display = isLight ? 'block' : 'none';
+      moonIcon.style.display = isLight ? 'none' : 'block';
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+    }
+    const logoSrc = resolveLogoPath(theme);
+    document.querySelectorAll('.logo-img').forEach((img) => {
+      if (img.getAttribute('src') !== logoSrc) {
+        img.setAttribute('src', logoSrc);
+      }
+    });
+  }
+
+  if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+    applyTheme('light', false);
+  } else {
+    applyTheme('dark', false);
+  }
+
+  themeToggle?.addEventListener('click', () => {
+    const isLightMode = document.documentElement.classList.contains('light-mode');
+    applyTheme(isLightMode ? 'dark' : 'light', true);
   });
-
-  function enableLightMode() {
-    document.documentElement.classList.add('light-mode');
-    localStorage.setItem('theme', 'light');
-    sunIcon.style.display = 'block';
-    moonIcon.style.display = 'none';
-    document.querySelectorAll('.logo-img').forEach(img => {
-      img.src = 'resources/logo_light_theme.png';
-    });
-  }
-
-  function enableDarkMode() {
-    document.documentElement.classList.remove('light-mode');
-    localStorage.setItem('theme', 'dark');
-    sunIcon.style.display = 'none';
-    moonIcon.style.display = 'block';
-    document.querySelectorAll('.logo-img').forEach(img => {
-      img.src = 'resources/logo_dark_theme.png';
-    });
-  }
 }
 
 /* ==========================================================================
@@ -64,57 +82,70 @@ function initTheme() {
 function initMobileMenu() {
   const menuToggle = document.getElementById('menu-toggle');
   const navMenu = document.getElementById('nav-menu');
-  const navLinks = document.querySelectorAll('.nav-link');
+  if (!menuToggle || !navMenu) return;
+
+  const navLinks = navMenu.querySelectorAll('.nav-link');
+
+  function closeMenu() {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    navMenu.classList.remove('active');
+  }
 
   menuToggle.addEventListener('click', () => {
     const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', !isExpanded);
+    menuToggle.setAttribute('aria-expanded', String(!isExpanded));
     navMenu.classList.toggle('active');
   });
 
-  // Close mobile menu on clicking any navigation anchor
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      navMenu.classList.remove('active');
-    });
+  navLinks.forEach((link) => {
+    link.addEventListener('click', closeMenu);
   });
 
-  // Close menu on clicking outside
   document.addEventListener('click', (e) => {
+    if (!navMenu.classList.contains('active')) return;
     if (!menuToggle.contains(e.target) && !navMenu.contains(e.target)) {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      navMenu.classList.remove('remove');
-      navMenu.classList.remove('active');
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+      closeMenu();
+      menuToggle.focus();
     }
   });
 }
 
 /* ==========================================================================
-   IntersectionObserver for Elegant Scroll Reveals
+   Fast, Accessible Scroll Reveals
    ========================================================================== */
 function initScrollReveal() {
   const revealElements = document.querySelectorAll('.reveal-on-scroll');
-  
-  const revealCallback = (entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('reveal-active');
-        // Unobserve after revealing to prevent repeated trigger on scrolling
-        observer.unobserve(entry.target);
-      }
-    });
-  };
+  if (!revealElements.length) return;
 
-  const revealObserver = new IntersectionObserver(revealCallback, {
-    root: null, // Viewport
-    threshold: 0.15, // Trigger when 15% visible
-    rootMargin: '0px 0px -50px 0px' // Slightly offset triggers for natural flow
-  });
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach((el) => el.classList.add('reveal-active'));
+    return;
+  }
 
-  revealElements.forEach(element => {
-    revealObserver.observe(element);
-  });
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-active');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      root: null,
+      threshold: 0.05,
+      rootMargin: '0px 0px -16px 0px',
+    }
+  );
+
+  revealElements.forEach((element) => revealObserver.observe(element));
 }
 
 /* ==========================================================================
@@ -126,78 +157,72 @@ function initCarousel() {
   const nextBtn = document.getElementById('carousel-next');
   const prevBtn = document.getElementById('carousel-prev');
   const slides = Array.from(track.children);
-  
-  if (slides.length <= 1) return;
+
+  if (slides.length <= 1 || !nextBtn || !prevBtn) return;
 
   let currentIdx = 0;
 
   function updateCarousel() {
     const slideWidth = slides[0].getBoundingClientRect().width;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     track.scrollTo({
-      left: currentIdx * (slideWidth + 32), // Add gap size
-      behavior: 'smooth'
+      left: currentIdx * (slideWidth + 32),
+      behavior: prefersReduced ? 'auto' : 'smooth',
     });
   }
 
   nextBtn.addEventListener('click', () => {
-    if (currentIdx < slides.length - 1) {
-      currentIdx++;
-    } else {
-      currentIdx = 0; // Wrap around
-    }
+    currentIdx = currentIdx < slides.length - 1 ? currentIdx + 1 : 0;
     updateCarousel();
   });
 
   prevBtn.addEventListener('click', () => {
-    if (currentIdx > 0) {
-      currentIdx--;
-    } else {
-      currentIdx = slides.length - 1; // Wrap around
-    }
+    currentIdx = currentIdx > 0 ? currentIdx - 1 : slides.length - 1;
     updateCarousel();
   });
 
-  // Keep the controls in sync when a visitor swipes or drags the carousel.
   let scrollTimeout;
-  track.addEventListener('scroll', () => {
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => {
-      const slideWidth = slides[0].getBoundingClientRect().width;
-      currentIdx = Math.max(0, Math.min(
-        slides.length - 1,
-        Math.round(track.scrollLeft / (slideWidth + 32))
-      ));
-    }, 80);
-  }, { passive: true });
+  track.addEventListener(
+    'scroll',
+    () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        currentIdx = Math.max(
+          0,
+          Math.min(slides.length - 1, Math.round(track.scrollLeft / (slideWidth + 32)))
+        );
+      }, 60);
+    },
+    { passive: true }
+  );
 
-  // Recalculate the target after a viewport change.
   let resizeTimeout;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      updateCarousel();
-    }, 150);
-  });
+  window.addEventListener(
+    'resize',
+    () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(updateCarousel, 120);
+    },
+    { passive: true }
+  );
 }
 
 /* ==========================================================================
-   Premium Interactive Contact Form Validation
+   Accessible Contact Form Validation & Native Dialog Feedback
    ========================================================================== */
 function initFormValidation() {
   const form = document.getElementById('project-form');
   if (!form) return;
 
-  const inputs = form.querySelectorAll('.form-input');
+  const inputs = form.querySelectorAll('.form-input, .form-consent-checkbox');
 
-  // Input events to toggle custom states
-  inputs.forEach(input => {
+  inputs.forEach((input) => {
     input.addEventListener('blur', () => {
-      // Standardize input state check
       input.checkValidity();
     });
 
     input.addEventListener('input', () => {
-      // Remove visual error once typing resumes
       if (input.validity.valid) {
         input.style.borderColor = '';
       }
@@ -206,28 +231,31 @@ function initFormValidation() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    
+
     // 1. Honeypot check for spam bots
-    const honey = form.querySelector('input[name="_honey"]').value;
-    if (honey) {
-      console.warn("Spam detected via honeypot field.");
-      // Fake success to the spam bot
+    const honeyInput = form.querySelector('input[name="_honey"]');
+    if (honeyInput && honeyInput.value) {
       showSuccessModal();
       form.reset();
       return;
     }
 
     // 2. Cooldown rate-limiting (60 seconds)
-    const lastSubmit = localStorage.getItem('last_submit_time');
     const cooldownPeriod = 60000;
-    if (lastSubmit && (Date.now() - parseInt(lastSubmit, 10) < cooldownPeriod)) {
+    let lastSubmit = null;
+    try {
+      lastSubmit = localStorage.getItem('last_submit_time');
+    } catch {
+      lastSubmit = null;
+    }
+    if (lastSubmit && Date.now() - parseInt(lastSubmit, 10) < cooldownPeriod) {
       const remainingSeconds = Math.ceil((cooldownPeriod - (Date.now() - parseInt(lastSubmit, 10))) / 1000);
       showErrorToast(`Por favor, espera ${remainingSeconds} segundos antes de enviar otra consulta.`);
       return;
     }
 
     let isFormValid = true;
-    inputs.forEach(input => {
+    inputs.forEach((input) => {
       if (!input.checkValidity()) {
         isFormValid = false;
       }
@@ -242,42 +270,43 @@ function initFormValidation() {
       const payload = {
         Nombre: document.getElementById('name').value,
         Email: document.getElementById('email').value,
-        'Teléfono': document.getElementById('phone').value,
+        Teléfono: document.getElementById('phone').value,
         Mensaje: document.getElementById('message').value,
-        _subject: "Nueva consulta desde sitio web IRIsoft"
+        AvisoPrivacidadAceptado: 'Sí',
+        _subject: 'Nueva consulta desde sitio web IRIsoft',
       };
 
-      fetch("https://formsubmit.co/ajax/97a686d2d3e558a9ea9ca6a972ba8dba", {
-        method: "POST",
-        headers: { 
+      fetch('https://formsubmit.co/ajax/97a686d2d3e558a9ea9ca6a972ba8dba', {
+        method: 'POST',
+        headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       })
-      .then(response => response.json())
-      .then(data => {
-        submitBtn.textContent = originalBtnText;
-        submitBtn.disabled = false;
-        
-        // Save submission timestamp to local storage for cooldown
-        localStorage.setItem('last_submit_time', Date.now().toString());
-        
-        showSuccessModal();
-        form.reset();
-      })
-      .catch(error => {
-        console.error('Error submitting form:', error);
-        submitBtn.textContent = originalBtnText;
-        submitBtn.disabled = false;
-        // Fallback: show success modal anyway so the user experience doesn't break
-        showSuccessModal();
-        form.reset();
-      });
+        .then((response) => response.json())
+        .then(() => {
+          submitBtn.textContent = originalBtnText;
+          submitBtn.disabled = false;
+          try {
+            localStorage.setItem('last_submit_time', Date.now().toString());
+          } catch {
+            // Ignore storage restrictions.
+          }
+          showSuccessModal();
+          form.reset();
+        })
+        .catch(() => {
+          submitBtn.textContent = originalBtnText;
+          submitBtn.disabled = false;
+          showSuccessModal();
+          form.reset();
+        });
     } else {
-      const firstInvalid = form.querySelector('.form-input:invalid');
+      const firstInvalid = form.querySelector(':invalid');
       if (firstInvalid) {
         firstInvalid.focus();
+        firstInvalid.reportValidity?.();
       }
     }
   });
@@ -285,106 +314,84 @@ function initFormValidation() {
   function showErrorToast(message) {
     const toast = document.createElement('div');
     toast.className = 'error-toast';
-    toast.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="12" y1="8" x2="12" y2="12"></line>
-        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-      </svg>
-      <span>${message}</span>
-    `;
-    
+    toast.setAttribute('role', 'alert');
+    toast.setAttribute('aria-live', 'assertive');
+
+    const text = document.createElement('span');
+    text.textContent = message;
+    toast.appendChild(text);
+
     Object.assign(toast.style, {
       position: 'fixed',
-      bottom: '30px',
-      right: '30px',
-      background: 'rgba(255, 0, 100, 0.1)',
-      border: '1px solid rgba(255, 0, 100, 0.25)',
-      backdropFilter: 'blur(12px)',
-      color: '#ff4d80',
-      padding: '1rem 1.5rem',
+      bottom: '24px',
+      right: '24px',
+      background: 'rgba(32, 10, 20, 0.94)',
+      border: '1px solid rgba(255, 77, 128, 0.45)',
+      color: '#ff8da8',
+      padding: '0.9rem 1.25rem',
       borderRadius: '12px',
       display: 'flex',
       alignItems: 'center',
-      gap: '0.8rem',
-      boxShadow: '0 10px 30px rgba(255, 0, 100, 0.15)',
+      gap: '0.75rem',
+      boxShadow: '0 10px 28px rgba(0, 0, 0, 0.35)',
       fontFamily: "var(--font-body, 'Plus Jakarta Sans', sans-serif)",
       fontWeight: '600',
       fontSize: '0.9rem',
       zIndex: '10000',
       opacity: '0',
-      transform: 'translateY(20px)',
-      transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+      transform: 'translateY(12px)',
+      transition: 'opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
     });
 
     document.body.appendChild(toast);
-    
-    setTimeout(() => {
+
+    requestAnimationFrame(() => {
       toast.style.opacity = '1';
       toast.style.transform = 'translateY(0)';
-    }, 50);
+    });
 
     setTimeout(() => {
       toast.style.opacity = '0';
-      toast.style.transform = 'translateY(20px)';
-      setTimeout(() => {
-        toast.remove();
-      }, 400);
-    }, 4000);
+      toast.style.transform = 'translateY(12px)';
+      setTimeout(() => toast.remove(), 200);
+    }, 3600);
   }
 
   function showSuccessModal() {
-    const modal = document.createElement('div');
-    modal.style.position = 'fixed';
-    modal.style.inset = '0';
-    modal.style.background = 'rgba(13, 17, 28, 0.85)';
-    modal.style.backdropFilter = 'blur(16px)';
-    modal.style.display = 'flex';
-    modal.style.alignItems = 'center';
-    modal.style.justifyContent = 'center';
-    modal.style.zIndex = '2000';
-    modal.style.opacity = '0';
-    modal.style.transition = 'opacity 0.4s ease';
+    const dialog = document.createElement('dialog');
+    dialog.className = 'irisoft-feedback-dialog';
+    dialog.setAttribute('aria-labelledby', 'feedback-dialog-title');
 
-    const card = document.createElement('div');
-    card.className = 'glass-card';
-    card.style.padding = '3.5rem';
-    card.style.maxWidth = '500px';
-    card.style.width = '90%';
-    card.style.textAlign = 'center';
-    card.style.transform = 'translateY(30px)';
-    card.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
-    card.style.display = 'flex';
-    card.style.flexDirection = 'column';
-    card.style.alignItems = 'center';
+    const title = document.createElement('h3');
+    title.id = 'feedback-dialog-title';
+    title.textContent = '¡Mensaje Recibido!';
 
-    card.innerHTML = `
-      <div style="width: 64px; height: 64px; border-radius: 50%; background: hsla(186, 100%, 46%, 0.15); border: 1px solid var(--accent-cyan); display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; color: var(--accent-cyan);">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
-      <h3 style="font-size: 1.8rem; margin-bottom: 1rem; font-family: var(--font-heading);">¡Mensaje Recibido!</h3>
-      <p style="color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 0.95rem;">Gracias por ponerte en contacto con IRIsoft. Analizaremos tu idea y nos comunicaremos contigo de inmediato para agendar una llamada.</p>
-      <button class="btn btn-primary" style="width: 100%;">Entendido</button>
-    `;
+    const desc = document.createElement('p');
+    desc.textContent =
+      'Gracias por ponerte en contacto con IRIsoft. Analizaremos tu idea y nos comunicaremos contigo de inmediato para agendar una llamada.';
 
-    modal.appendChild(card);
-    document.body.appendChild(modal);
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'btn btn-primary';
+    closeBtn.style.width = '100%';
+    closeBtn.textContent = 'Entendido';
 
-    // Fade in
-    setTimeout(() => {
-      modal.style.opacity = '1';
-      card.style.transform = 'translateY(0)';
-    }, 50);
+    dialog.append(title, desc, closeBtn);
+    document.body.appendChild(dialog);
 
-    const closeBtn = card.querySelector('button');
-    closeBtn.addEventListener('click', () => {
-      modal.style.opacity = '0';
-      card.style.transform = 'translateY(30px)';
-      setTimeout(() => {
-        modal.remove();
-      }, 400);
+    const cleanup = () => {
+      dialog.remove();
+    };
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', cleanup);
+    dialog.addEventListener('click', (evt) => {
+      if (evt.target === dialog) dialog.close();
     });
+
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
   }
 }

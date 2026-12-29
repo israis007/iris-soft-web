@@ -41,3 +41,12 @@ html[data-theme="dark"] .hero-proof{color:#a9b6ce}html[data-theme="dark"] .signa
 @media(max-width:900px){.theme-label{display:none}.theme-toggle{padding:9px 10px}}
 @media(max-width:620px){.theme-toggle{margin-right:8px}.theme-label{display:none}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}.theme-toggle:hover{transform:none}}
+/* Performance, faster interactions & accessibility enhancements */
+.skip-link{position:fixed;top:-100px;left:16px;z-index:10001;padding:10px 16px;border-radius:8px;background:var(--navy);color:#fff;border:2px solid #85a5ff;font-weight:700;font-size:.85rem}
+.skip-link:focus{top:12px}
+.main-nav a,.button,.feature-card,.theme-toggle{transition-duration:.16s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+#arquitectura,#negocios,#demo{content-visibility:auto;contain-intrinsic-size:auto 540px}
+.footer-cookie-btn{background:none;border:0;padding:0;font:inherit;font-size:.73rem;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.footer-cookie-btn:hover{color:var(--blue)}
+.footer-cookie-btn:focus-visible{outline:3px solid #85a5ff;outline-offset:3px;border-radius:4px}
+

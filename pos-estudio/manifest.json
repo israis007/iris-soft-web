@@ -1,0 +1,23 @@
+{
+  "name": "POS Estudio · APIs sin escritorio",
+  "short_name": "POS Estudio",
+  "description": "Estudio móvil para crear, probar y documentar requests de APIs desde Android e iOS.",
+  "lang": "es-MX",
+  "start_url": "/pos-estudio/",
+  "scope": "/pos-estudio/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "/pos-estudio/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/pos-estudio/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

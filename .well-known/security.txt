@@ -1,0 +1,6 @@
+# RFC 9116 Security Disclosure Policy for IRIsoft
+Contact: mailto:soporte@irisoft.com.mx
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://irisoft.com.mx/.well-known/security.txt
+Policy: https://irisoft.com.mx/legal/aviso-legal.html
